@@ -104,7 +104,6 @@ gca-live/
 ├── static/                # Static files served at root
 ├── tests/                 # Test files
 ├── vitest.config.ts       # Vitest configuration
-├── svelte.config.js       # SvelteKit configuration
 ├── tailwind.config.js     # Tailwind configuration
 ├── tsconfig.json          # TypeScript configuration
 └── netlify.toml          # Netlify deployment config
