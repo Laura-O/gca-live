@@ -2,14 +2,17 @@
 	import QRCode from 'qrcode';
 	import { browser } from '$app/env';
 	import { toasts } from '$lib/stores/toast';
-	import { t } from '$lib/translations';
+	import { get } from '$lib/translations';
 
-	export let url: string; // URL to encode in the QR code
-	let qrCodeDataUrl: string | undefined;
-	let hasError = false;
+	let { url }: { url: string } = $props(); // URL to encode in the QR code
+	const i18n = get();
 
-	// Generate the QR code when the URL changes (only in browser)
-	$: if (browser && url) {
+	let qrCodeDataUrl: string | undefined = $state();
+	let hasError = $state(false);
+
+	// Generate the QR code when the URL changes (effects run only in the browser)
+	$effect(() => {
+		if (!url) return;
 		QRCode.toDataURL(url, {
 			errorCorrectionLevel: 'H',
 			margin: 2,
@@ -28,7 +31,7 @@
 				hasError = true;
 				qrCodeDataUrl = undefined;
 			});
-	}
+	});
 
 	// Function to download the QR code as a PNG file
 	function downloadQRCode() {
@@ -40,7 +43,7 @@
 			link.click(); // Programmatically click the link to trigger the download
 			document.body.removeChild(link); // Clean up
 			toasts.show(
-				$t('content.qr-downloaded') || 'QR code downloaded successfully!',
+				i18n.t('content.qr-downloaded') || 'QR code downloaded successfully!',
 				'success'
 			);
 		}
@@ -61,7 +64,7 @@
 		<p class="text-xs text-base-content/50 break-all max-w-48 text-center">
 			{url}
 		</p>
-		<button class="btn btn-primary gap-2" on:click={downloadQRCode}>
+		<button class="btn btn-primary gap-2" onclick={downloadQRCode}>
 			<svg
 				xmlns="http://www.w3.org/2000/svg"
 				fill="none"

@@ -66,7 +66,7 @@ describe('Configuration', () => {
 
 	describe('API_CONFIG', () => {
 		it('should have correct default values', () => {
-			expect(API_CONFIG.defaultRegion).toBe('Germany');
+			expect(API_CONFIG.country).toBe('Germany');
 			expect(API_CONFIG.defaultDays).toBe(7);
 			expect(API_CONFIG.maxDays).toBe(365);
 		});

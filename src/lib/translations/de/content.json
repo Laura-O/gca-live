@@ -26,5 +26,7 @@
 	"instagram": "GCA auf Instagram",
 	"discord": "GCA auf Discord",
 	"all-competitions": "Alle Wettbewerbe",
-	"competition-description": "Zeitplan, Gruppierung und Informationen zu {{name}}."
+	"competition-description": "Zeitplan, Gruppierung und Informationen zu {{name}}.",
+	"dismiss": "Hinweis schließen",
+	"data-date": "Datenstand: {{date}}"
 }

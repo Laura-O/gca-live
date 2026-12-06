@@ -1,87 +1,77 @@
 import type { Competition } from '$lib/types/competition';
+import { API_CONFIG } from '$lib/config';
 import { getDb } from '$lib/server/db';
-import { wcaCompetitions } from '$lib/server/db/schema';
-import { eq, gte, lte, and } from 'drizzle-orm';
-import { cached } from './cache';
+import { wcaCompetitions, wcaImportLog } from '$lib/server/db/schema';
+import { and, desc, eq, gte, lte } from 'drizzle-orm';
 
-/**
- * Transform a database row to a Competition object.
- */
-function toCompetition(row: typeof wcaCompetitions.$inferSelect): Competition {
+export function toCompetition(
+	row: typeof wcaCompetitions.$inferSelect
+): Competition {
+	const degrees = (microdegrees: number | null) =>
+		microdegrees === null ? undefined : microdegrees / 1_000_000;
+
 	return {
 		id: row.id,
 		name: row.name,
-		date: {
-			from: row.startDate ?? '',
-			till: row.endDate ?? ''
-		},
+		date: { from: row.startDate ?? '', till: row.endDate ?? '' },
 		city: row.city ?? undefined,
 		venue: row.venue ?? undefined,
 		venueAddress: row.venueAddress ?? undefined,
-		latitude: row.latitudeMicrodegrees
-			? row.latitudeMicrodegrees / 1_000_000
-			: undefined,
-		longitude: row.longitudeMicrodegrees
-			? row.longitudeMicrodegrees / 1_000_000
-			: undefined
+		latitude: degrees(row.latitudeMicrodegrees),
+		longitude: degrees(row.longitudeMicrodegrees)
 	};
 }
 
-/**
- * Get competitions for a region within a date range.
- * Results are cached for 1 hour.
- */
-export async function getCompetitions(
-	region: string,
-	days: number
-): Promise<Competition[]> {
-	const today = new Date();
-	today.setHours(0, 0, 0, 0);
-	const todayStr = today.toISOString().split('T')[0];
-
-	const cutoff = new Date();
-	cutoff.setDate(cutoff.getDate() + days);
-	const cutoffStr = cutoff.toISOString().split('T')[0];
-
-	const cacheKey = `competitions:${region}:${todayStr}:${days}`;
-
-	return cached(cacheKey, async () => {
-		const results = await getDb()
-			.select()
-			.from(wcaCompetitions)
-			.where(
-				and(
-					eq(wcaCompetitions.countryId, region),
-					lte(wcaCompetitions.startDate, cutoffStr),
-					gte(wcaCompetitions.endDate, todayStr)
-				)
-			)
-			.orderBy(wcaCompetitions.startDate);
-
-		return results.map(toCompetition);
-	});
+/** Today and `days` later as YYYY-MM-DD, in German time: competitions are local events. */
+export function dateWindow(
+	days: number,
+	now = new Date()
+): { from: string; till: string } {
+	const from = now.toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
+	const till = new Date(`${from}T00:00:00Z`);
+	till.setUTCDate(till.getUTCDate() + days);
+	return { from, till: till.toISOString().slice(0, 10) };
 }
 
-/**
- * Get a single competition by ID.
- * Results are cached for 1 hour.
- */
+/** Competitions running between today and `days` from now. */
+export async function getCompetitions(days: number): Promise<Competition[]> {
+	const { from, till } = dateWindow(days);
+
+	const rows = await getDb()
+		.select()
+		.from(wcaCompetitions)
+		.where(
+			and(
+				eq(wcaCompetitions.countryId, API_CONFIG.country),
+				lte(wcaCompetitions.startDate, till),
+				gte(wcaCompetitions.endDate, from)
+			)
+		)
+		.orderBy(wcaCompetitions.startDate);
+
+	return rows.map(toCompetition);
+}
+
 export async function getCompetitionById(
 	id: string
 ): Promise<Competition | null> {
-	const cacheKey = `competition:${id}`;
+	const [row] = await getDb()
+		.select()
+		.from(wcaCompetitions)
+		.where(eq(wcaCompetitions.id, id))
+		.limit(1);
 
-	return cached(cacheKey, async () => {
-		const results = await getDb()
-			.select()
-			.from(wcaCompetitions)
-			.where(eq(wcaCompetitions.id, id))
-			.limit(1);
+	return row ? toCompetition(row) : null;
+}
 
-		if (results.length === 0) {
-			return null;
-		}
+/** The date (YYYY-MM-DD) of the WCA export the data comes from, or null. */
+export async function getDataDate(): Promise<string | null> {
+	const [row] = await getDb()
+		.select({ exportDate: wcaImportLog.exportDate })
+		.from(wcaImportLog)
+		.orderBy(desc(wcaImportLog.importedAt))
+		.limit(1);
 
-		return toCompetition(results[0]);
-	});
+	const d = row?.exportDate; // YYYYMMDD
+	return d ? `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}` : null;
 }

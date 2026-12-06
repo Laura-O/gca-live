@@ -10,9 +10,10 @@ updates:
     schedule:
       interval: 'weekly'
     groups:
-      actions-deps:
-        patterns:
-          - "*"
+      # Minor and patch updates in one PR; each major update gets its own
+      # PR, so one breaking change does not hold back the rest.
+      npm-minor-patch:
+        update-types: ['minor', 'patch']
     ignore:
       # TypeScript 7 changed the compiler's JS API, and this project's
       # toolchain cannot consume it yet:
@@ -25,3 +26,11 @@ updates:
       # Drop this entry once both tools support TypeScript 7 unaided.
       - dependency-name: 'typescript'
         update-types: ['version-update:semver-major']
+
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    groups:
+      github-actions:
+        patterns: ['*']

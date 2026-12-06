@@ -1,17 +1,23 @@
 <!-- src/lib/CompetitionCard.svelte -->
 <script lang="ts">
-	import { t } from '$lib/translations';
+	import { get } from '$lib/translations';
 	import type { Competition } from '$lib/types/competition';
 	import { EXTERNAL_URLS } from '$lib/config';
 	import QRCode from '$lib/components/QRCode.svelte';
 	import LinkButton from '$lib/components/LinkButton.svelte';
 
-	export let competition: Competition;
-	export let showQRButton: boolean;
-	/** h1 on a competition's own page, where the title is not a link. */
-	export let headingLevel: 'h1' | 'h2' = 'h2';
+	interface Props {
+		competition: Competition;
+		showQRButton: boolean;
+		/** h1 on a competition's own page, where the title is not a link. */
+		headingLevel?: 'h1' | 'h2';
+	}
 
-	let isModalOpen = false;
+	let { competition, showQRButton, headingLevel = 'h2' }: Props = $props();
+
+	const i18n = get();
+
+	let isModalOpen = $state(false);
 
 	function openModal() {
 		isModalOpen = true;
@@ -56,7 +62,7 @@
 					variant="outline"
 					className="w-full"
 				>
-					{$t('content.wca-live-new')}
+					{i18n.t('content.wca-live-new')}
 				</LinkButton>
 			</li>
 			<li class="w-full max-w-xs">
@@ -66,7 +72,7 @@
 					variant="outline"
 					className="w-full"
 				>
-					{$t('content.grouping')}
+					{i18n.t('content.grouping')}
 				</LinkButton>
 			</li>
 			<li class="w-full max-w-xs">
@@ -76,7 +82,7 @@
 					variant="outline"
 					className="w-full"
 				>
-					{$t('content.schedule')}
+					{i18n.t('content.schedule')}
 				</LinkButton>
 			</li>
 			<li class="w-full max-w-xs">
@@ -86,7 +92,7 @@
 					variant="outline"
 					className="w-full"
 				>
-					{$t('content.info')}
+					{i18n.t('content.info')}
 				</LinkButton>
 			</li>
 		</ul>
@@ -95,8 +101,11 @@
 				<button
 					type="button"
 					class="btn btn-primary btn-square btn-lg shadow-soft hover:shadow-card-hover"
-					aria-label={$t('content.show-qr-code')}
-					on:click|stopPropagation={openModal}
+					aria-label={i18n.t('content.show-qr-code')}
+					onclick={(event) => {
+						event.stopPropagation();
+						openModal();
+					}}
 				>
 					<svg
 						xmlns="http://www.w3.org/2000/svg"
@@ -127,8 +136,8 @@
 		<!-- Backdrop -->
 		<div
 			class="absolute inset-0 bg-black/50 backdrop-blur-sm"
-			on:click={closeModal}
-			on:keydown={(e) => e.key === 'Escape' && closeModal()}
+			onclick={closeModal}
+			onkeydown={(e) => e.key === 'Escape' && closeModal()}
 			role="button"
 			tabindex="-1"
 		></div>
@@ -138,8 +147,8 @@
 		>
 			<QRCode url={EXTERNAL_URLS.gcaLive(competition.id)} />
 			<div class="mt-4 flex justify-center">
-				<button type="button" class="btn btn-primary" on:click={closeModal}>
-					{$t('content.close')}
+				<button type="button" class="btn btn-primary" onclick={closeModal}>
+					{i18n.t('content.close')}
 				</button>
 			</div>
 		</div>

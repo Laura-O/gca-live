@@ -55,24 +55,7 @@ export default defineConfig({
 					],
 					// The plugin always adds a prerendered/** pattern, and this app
 					// prerenders no pages, so an unmatched pattern must not fail the build.
-					globStrict: false,
-					runtimeCaching: [
-						{
-							urlPattern:
-								/^https:\/\/raw\.githubusercontent\.com\/robiningelbrecht\/wca-rest-api\/.*/i,
-							handler: 'NetworkFirst',
-							options: {
-								cacheName: 'wca-api-cache',
-								expiration: {
-									maxEntries: 10,
-									maxAgeSeconds: 60 * 5 // 5 minutes
-								},
-								cacheableResponse: {
-									statuses: [0, 200]
-								}
-							}
-						}
-					]
+					globStrict: false
 				},
 				devOptions: {
 					enabled: false,
