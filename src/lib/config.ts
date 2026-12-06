@@ -67,9 +67,9 @@ export const EXTERNAL_URLS = {
  */
 export const API_CONFIG = {
 	/**
-	 * Default region for competitions (country name)
+	 * The country whose competitions are imported and shown (WCA country id)
 	 */
-	defaultRegion: 'Germany',
+	country: 'Germany',
 
 	/**
 	 * Default number of days to show competitions for

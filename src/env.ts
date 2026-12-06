@@ -8,10 +8,5 @@ export const variables = defineEnvVars({
 		description:
 			'Neon Postgres connection string. Required by any route that reads the database.',
 		schema: optional
-	},
-	CACHE_API_KEY: {
-		description:
-			'Bearer key for /api/cache. When unset, the endpoint rejects every request.',
-		schema: optional
 	}
 });

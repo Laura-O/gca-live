@@ -2,13 +2,24 @@
 	import { EXTERNAL_URLS } from '$lib/config';
 	import { get } from '$lib/translations';
 
+	/** Date (YYYY-MM-DD) of the WCA export the data comes from. */
+	let { dataDate }: { dataDate: string | null } = $props();
+
 	const i18n = get();
+
+	const formattedDate = $derived(
+		dataDate &&
+			new Date(dataDate).toLocaleDateString(i18n.locale, {
+				dateStyle: 'medium',
+				timeZone: 'UTC'
+			})
+	);
 </script>
 
 <footer
 	class="footer fixed bottom-0 z-40 bg-base-100/95 backdrop-blur-md border-t border-primary-200/50 dark:border-primary-800/50 shadow-[0_-2px_10px_rgba(0,0,0,0.05)] p-4 grid grid-cols-2 justify-items-stretch"
 >
-	<aside class="grid-flow-col">
+	<aside class="grid-flow-col items-center gap-3">
 		<a
 			href={EXTERNAL_URLS.gcaWebsite}
 			target="_blank"
@@ -22,6 +33,11 @@
 				loading="lazy"
 			/>
 		</a>
+		{#if formattedDate}
+			<p class="text-xs text-base-content/60">
+				{i18n.t('content.data-date', { date: formattedDate })}
+			</p>
+		{/if}
 	</aside>
 	<nav class="grid-flow-col justify-self-end gap-1">
 		<a

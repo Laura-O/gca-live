@@ -60,6 +60,6 @@
 	{/key}
 </main>
 
-<Footer />
+<Footer dataDate={data.dataDate} />
 
 <Toast />

@@ -27,5 +27,6 @@
 	"discord": "GCA on Discord",
 	"all-competitions": "All competitions",
 	"competition-description": "Schedule, grouping and information for {{name}}.",
-	"dismiss": "Dismiss notification"
+	"dismiss": "Dismiss notification",
+	"data-date": "Data as of {{date}}"
 }
