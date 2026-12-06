@@ -102,6 +102,15 @@ export const THEME_CONFIG = {
 	darkTheme: 'gca-dark' as const,
 
 	/**
+	 * Browser toolbar colour (<meta name="theme-color">) per theme,
+	 * matching the header background so the toolbar blends in
+	 */
+	toolbarColors: {
+		'gca-light': '#ffffff',
+		'gca-dark': '#040404'
+	},
+
+	/**
 	 * Cookie max age (1 year in seconds)
 	 */
 	cookieMaxAge: 60 * 60 * 24 * 365
@@ -121,6 +130,22 @@ export const LOCALE_CONFIG = {
 	 */
 	availableLocales: ['de', 'en'] as const
 } as const;
+
+export type Theme = (typeof THEME_CONFIG.themes)[number];
+export type Locale = (typeof LOCALE_CONFIG.availableLocales)[number];
+
+/** A saved theme cookie value, or null when it is missing or unknown. */
+export function resolveTheme(value: string | undefined): Theme | null {
+	return THEME_CONFIG.themes.find((theme) => theme === value) ?? null;
+}
+
+/** A saved locale cookie value, falling back to the default locale. */
+export function resolveLocale(value: string | undefined): Locale {
+	return (
+		LOCALE_CONFIG.availableLocales.find((locale) => locale === value) ??
+		LOCALE_CONFIG.defaultLocale
+	);
+}
 
 /**
  * SEO configuration

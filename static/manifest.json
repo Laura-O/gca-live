@@ -7,7 +7,7 @@
 	"display": "standalone",
 	"orientation": "portrait-primary",
 	"background_color": "#ffffff",
-	"theme_color": "#10b981",
+	"theme_color": "#0072ae",
 	"categories": ["sports", "entertainment"],
 	"lang": "de-DE",
 	"dir": "ltr",

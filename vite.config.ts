@@ -27,7 +27,7 @@ export default defineConfig({
 					short_name: 'GCA Live',
 					description:
 						"View live Rubik's Cube competitions in Germany. Get real-time updates, schedules, and competition information.",
-					theme_color: '#10b981',
+					theme_color: '#0072ae',
 					background_color: '#ffffff',
 					display: 'standalone',
 					scope: '/',

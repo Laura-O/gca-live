@@ -1,8 +1,10 @@
-import i18n from 'sveltekit-i18n';
+import i18n, { type Config } from 'sveltekit-i18n';
 import lang from './translations/lang.json';
 
-/** @type {import('sveltekit-i18n').Config} */
-const config = {
+/** Placeholders the messages use, e.g. {{name}} */
+type Payload = { name?: string; days?: number };
+
+const config: Config<Payload> = {
 	translations: {
 		en: { lang },
 		de: { lang }

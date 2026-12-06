@@ -4,7 +4,7 @@
 	"schedule": "Schedule",
 	"info": "Information",
 	"nocomps-title": "No Competitions",
-	"nocomps-content": "Unfortunately, there are no competitions in Germany over the next 7 days.",
+	"nocomps-content": "Unfortunately, there are no competitions in Germany over the next {{days}} days.",
 	"wca-page": "WCA Website",
 	"show-qr-code": "Show QR code",
 	"close": "Close",
@@ -17,5 +17,14 @@
 	"back-home": "Go back home",
 	"loading": "Loading...",
 	"skip-to-content": "Skip to main content",
-	"qr-downloaded": "QR code downloaded successfully!"
+	"qr-downloaded": "QR code downloaded successfully!",
+	"subtitle": "Live Rubik’s Cube competitions in Germany",
+	"wca-live-new": "WCA Live (new)",
+	"theme-to-dark": "Switch to dark theme",
+	"theme-to-light": "Switch to light theme",
+	"select-language": "Select language",
+	"instagram": "GCA on Instagram",
+	"discord": "GCA on Discord",
+	"all-competitions": "All competitions",
+	"competition-description": "Schedule, grouping and information for {{name}}."
 }

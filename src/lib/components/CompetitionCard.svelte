@@ -8,6 +8,8 @@
 
 	export let competition: Competition;
 	export let showQRButton: boolean;
+	/** h1 on a competition's own page, where the title is not a link. */
+	export let headingLevel: 'h1' | 'h2' = 'h2';
 
 	let isModalOpen = false;
 
@@ -22,35 +24,46 @@
 
 <div class="modern-card w-full max-w-card overflow-hidden group">
 	<div class="card-body items-center text-center p-6">
-		<h2 class="card-title text-xl font-semibold mb-4">
-			<a
-				href={`/competitions/${competition.id}`}
-				class="hover:gradient-text transition-all duration-300"
-			>
+		<svelte:element
+			this={headingLevel}
+			class="card-title text-xl font-semibold mb-4"
+		>
+			{#if headingLevel === 'h2'}
+				<a
+					href={`/competitions/${competition.id}`}
+					class="hover:gradient-text transition-all duration-300"
+				>
+					{competition.name}
+				</a>
+			{:else}
 				{competition.name}
-			</a>
-		</h2>
+			{/if}
+		</svelte:element>
 		<ul class="my-4 space-y-3 flex flex-col items-center w-full">
-			<li class="w-full max-w-xs flex gap-2">
+			<li class="w-full max-w-xs">
 				<LinkButton
 					href={EXTERNAL_URLS.wcaLive(competition.id)}
 					external
-					className="flex-1"
+					className="w-full"
 				>
 					WCA Live
 				</LinkButton>
+			</li>
+			<li class="w-full max-w-xs">
 				<LinkButton
 					href={EXTERNAL_URLS.wcaLiveNew(competition.id)}
 					external
-					className="flex-1"
+					variant="outline"
+					className="w-full"
 				>
-					WCA Live (new)
+					{$t('content.wca-live-new')}
 				</LinkButton>
 			</li>
 			<li class="w-full max-w-xs">
 				<LinkButton
 					href={EXTERNAL_URLS.competitionGroups(competition.id)}
 					external
+					variant="outline"
 					className="w-full"
 				>
 					{$t('content.grouping')}
@@ -60,6 +73,7 @@
 				<LinkButton
 					href={EXTERNAL_URLS.wcaSchedule(competition.id)}
 					external
+					variant="outline"
 					className="w-full"
 				>
 					{$t('content.schedule')}
@@ -69,6 +83,7 @@
 				<LinkButton
 					href={EXTERNAL_URLS.wcaInfo(competition.id)}
 					external
+					variant="outline"
 					className="w-full"
 				>
 					{$t('content.info')}
@@ -79,10 +94,11 @@
 			<div class="flex justify-end w-full mt-4">
 				<button
 					type="button"
-					class="p-3 rounded-xl bg-primary-500 text-white hover:bg-primary-600 transition-all duration-200 shadow-soft hover:shadow-card-hover cursor-pointer"
+					class="btn btn-primary btn-square btn-lg shadow-soft hover:shadow-card-hover"
 					aria-label={$t('content.show-qr-code')}
 					on:click|stopPropagation={openModal}
-					><svg
+				>
+					<svg
 						xmlns="http://www.w3.org/2000/svg"
 						fill="none"
 						viewBox="0 0 24 24"
@@ -100,8 +116,8 @@
 							stroke-linejoin="round"
 							d="M6.75 6.75h.75v.75h-.75v-.75ZM6.75 16.5h.75v.75h-.75v-.75ZM16.5 6.75h.75v.75h-.75v-.75ZM13.5 13.5h.75v.75h-.75v-.75ZM13.5 19.5h.75v.75h-.75v-.75ZM19.5 13.5h.75v.75h-.75v-.75ZM19.5 19.5h.75v.75h-.75v-.75ZM16.5 16.5h.75v.75h-.75v-.75Z"
 						></path>
-					</svg></button
-				>
+					</svg>
+				</button>
 			</div>
 		{/if}
 	</div>

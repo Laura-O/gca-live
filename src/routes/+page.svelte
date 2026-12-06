@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
 	import { t } from '$lib/translations';
 	import { EXTERNAL_URLS } from '$lib/config';
 	import CompetitionCard from '$lib/components/CompetitionCard.svelte';
@@ -8,25 +7,42 @@
 	import SEO from '$lib/components/SEO.svelte';
 	export let data;
 
-	// Update the URL with the selected `days` value
-	function updateDays(event: Event) {
-		const days = (event.target as HTMLSelectElement).value;
-		goto(`?days=${days}`);
-	}
+	const dayOptions = [7, 30, 90] as const;
 </script>
 
 <SEO url="/" />
 
-<div class="container mx-auto px-6 py-12">
+<div class="container mx-auto px-6 py-10">
 	<!-- Hero Section -->
-	<div class="text-center mb-12 animate-fade-in">
+	<div class="text-center mb-6 animate-fade-in">
 		<h1 class="text-4xl md:text-5xl font-bold gradient-text mb-4">
 			{$t('content.comp') || 'Competitions'}
 		</h1>
 		<p class="text-lg text-base-content/70">
-			Live Rubik's Cube competitions in Germany
+			{$t('content.subtitle')}
 		</p>
 	</div>
+
+	<!-- Filter Section: one compact row, the label is for screen readers -->
+	<nav
+		class="flex justify-center mb-8"
+		aria-label={$t('content.days-label').replace(/:\s*$/, '')}
+	>
+		<div class="join shadow-soft">
+			{#each dayOptions as option}
+				<a
+					href={`?days=${option}`}
+					data-sveltekit-noscroll
+					class="join-item btn btn-sm h-10 px-4"
+					class:btn-primary={data.days === option}
+					class:btn-outline={data.days !== option}
+					aria-current={data.days === option ? 'true' : undefined}
+				>
+					{$t(`content.days-${option}`)}
+				</a>
+			{/each}
+		</div>
+	</nav>
 
 	<!-- Competition Grid -->
 	<div
@@ -40,7 +56,7 @@
 					</div>
 					<h2 class="text-2xl font-bold mb-4">{$t('content.nocomps-title')}</h2>
 					<p class="text-base-content/70 mb-6">
-						{$t('content.nocomps-content')}
+						{$t('content.nocomps-content', { days: data.days })}
 					</p>
 					<LinkButton href={EXTERNAL_URLS.wcaCompetitionsList} external>
 						{$t('content.wca-page')}
@@ -52,27 +68,5 @@
 				<CompetitionCard competition={competition} showQRButton={false} />
 			{/each}
 		{/if}
-	</div>
-
-	<!-- Filter Section -->
-	<div class="flex flex-col items-center gap-4">
-		<label for="days" class="text-sm font-medium text-base-content/70">
-			{$t('content.days-label')}
-		</label>
-		<select
-			id="days"
-			class="select select-bordered select-primary w-full max-w-xs shadow-soft transition-all duration-200 focus:shadow-card-hover"
-			on:change={updateDays}
-		>
-			<option value="7" selected={data.days === 7}
-				>{$t('content.days-7')}</option
-			>
-			<option value="30" selected={data.days === 30}
-				>{$t('content.days-30')}</option
-			>
-			<option value="90" selected={data.days === 90}
-				>{$t('content.days-90')}</option
-			>
-		</select>
 	</div>
 </div>

@@ -14,7 +14,8 @@
 	--color-base-200: oklch(96.9% 0 0);
 	--color-base-300: oklch(91.4% 0 0);
 	--color-base-content: oklch(17.2% 0 0);
-	--color-primary: oklch(65.7% 0.167 230);
+	/* Dark enough for white button text to pass WCAG AA (4.5:1) */
+	--color-primary: oklch(52% 0.14 237);
 	--color-primary-content: oklch(100% 0 0);
 	--color-secondary: oklch(62.8% 0.225 25);
 	--color-secondary-content: oklch(100% 0 0);

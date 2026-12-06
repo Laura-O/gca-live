@@ -4,7 +4,9 @@ import {
 	API_CONFIG,
 	THEME_CONFIG,
 	LOCALE_CONFIG,
-	SEO_CONFIG
+	SEO_CONFIG,
+	resolveTheme,
+	resolveLocale
 } from './config';
 
 describe('Configuration', () => {
@@ -116,6 +118,31 @@ describe('Configuration', () => {
 		it('should have correct organization data', () => {
 			expect(SEO_CONFIG.organization.name).toBe('German Cube Association');
 			expect(SEO_CONFIG.organization.url).toContain('germancubeassociation.de');
+		});
+	});
+
+	describe('resolveTheme', () => {
+		it('accepts a known theme', () => {
+			expect(resolveTheme('gca-dark')).toBe('gca-dark');
+			expect(resolveTheme('gca-light')).toBe('gca-light');
+		});
+
+		it('returns null for a missing or unknown theme', () => {
+			expect(resolveTheme(undefined)).toBeNull();
+			expect(resolveTheme('night')).toBeNull();
+			expect(resolveTheme('"><script>')).toBeNull();
+		});
+	});
+
+	describe('resolveLocale', () => {
+		it('accepts a known locale', () => {
+			expect(resolveLocale('en')).toBe('en');
+			expect(resolveLocale('de')).toBe('de');
+		});
+
+		it('falls back to the default locale', () => {
+			expect(resolveLocale(undefined)).toBe('de');
+			expect(resolveLocale('fr')).toBe('de');
 		});
 	});
 });

@@ -1,43 +1,42 @@
 <script lang="ts">
 	import { t, locales, locale } from '$lib/translations';
-	import { THEME_CONFIG, EXTERNAL_URLS } from '$lib/config';
+	import { THEME_CONFIG, EXTERNAL_URLS, type Theme } from '$lib/config';
 	import { onMount } from 'svelte';
+	import { browser } from '$app/env';
 	import { page } from '$app/state';
 	import { fade } from 'svelte/transition';
 	import Toast from '$lib/components/Toast.svelte';
 
-	const logoLight = '/logo-gca.svg';
-	const logoDark = '/logo-gca-dark.svg';
 	const logoOld = '/logo.png';
 
 	import '../app.css';
 
 	export let data;
 
-	const { themes, defaultTheme, darkTheme, cookieMaxAge } = THEME_CONFIG;
-	type Theme = (typeof THEME_CONFIG.themes)[number];
+	const { defaultTheme, darkTheme, cookieMaxAge } = THEME_CONFIG;
 
-	let current_theme: Theme = (data.theme as Theme) || defaultTheme;
-	let isDarkTheme: boolean = current_theme === darkTheme;
+	// The server knows only a saved theme; without one, app.html picks the
+	// device setting before paint, so read the result once mounted.
+	let isDarkTheme: boolean = data.theme === darkTheme;
 
 	onMount(() => {
-		if (typeof window !== 'undefined') {
-			// Apply the theme from server-side load
-			if (current_theme && themes.includes(current_theme)) {
-				document.documentElement.setAttribute('data-theme', current_theme);
-				isDarkTheme = current_theme === darkTheme;
-			}
-		}
+		isDarkTheme = document.documentElement.dataset.theme === darkTheme;
 	});
 
-	function set_theme() {
-		const new_theme: Theme =
-			current_theme === defaultTheme ? darkTheme : defaultTheme;
-		window.localStorage.setItem('theme', new_theme);
-		document.cookie = `theme=${new_theme}; max-age=${cookieMaxAge}; path=/; SameSite=Strict;`;
-		document.documentElement.setAttribute('data-theme', new_theme);
-		current_theme = new_theme;
-		isDarkTheme = new_theme === darkTheme;
+	function set_theme(dark: boolean) {
+		const new_theme: Theme = dark ? darkTheme : defaultTheme;
+		document.cookie = `theme=${new_theme}; max-age=${cookieMaxAge}; path=/; SameSite=Lax`;
+		document.documentElement.dataset.theme = new_theme;
+		document
+			.querySelector('meta[name="theme-color"]')
+			?.setAttribute('content', THEME_CONFIG.toolbarColors[new_theme]);
+		isDarkTheme = dark;
+	}
+
+	// Keep the language choice across visits and tell assistive tech about it.
+	$: if (browser && $locale) {
+		document.cookie = `locale=${$locale}; max-age=${cookieMaxAge}; path=/; SameSite=Lax`;
+		document.documentElement.lang = $locale;
 	}
 </script>
 
@@ -70,13 +69,19 @@
 			</a>
 		</div>
 		<div class="flex-none mr-2">
-			<label class="swap swap-rotate" aria-label="Toggle theme">
+			<label
+				class="swap swap-rotate"
+				title={isDarkTheme
+					? $t('content.theme-to-light')
+					: $t('content.theme-to-dark')}
+			>
 				<input
 					type="checkbox"
-					class="theme-controller"
-					bind:checked={isDarkTheme}
-					on:change={() => set_theme()}
-					aria-label="Toggle dark mode"
+					checked={isDarkTheme}
+					on:change={(event) => set_theme(event.currentTarget.checked)}
+					aria-label={isDarkTheme
+						? $t('content.theme-to-light')
+						: $t('content.theme-to-dark')}
 				/>
 				<!-- Awake sloth (shown in dark mode → click to switch to light) -->
 				<svg
@@ -113,6 +118,22 @@
 						fill="none"
 						stroke="#7A6550"
 						stroke-width="0.8"
+						stroke-linecap="round"
+					></path>
+					<!-- Sun badge: click for the light theme -->
+					<circle
+						cx="29"
+						cy="29"
+						r="6.5"
+						fill="#FEF3C7"
+						stroke="#B45309"
+						stroke-width="0.8"
+					></circle>
+					<circle cx="29" cy="29" r="2.2" fill="#F59E0B"></circle>
+					<path
+						d="M29 24.6v1.3M29 32.1v1.3M24.6 29h1.3M32.1 29h1.3M25.9 25.9l.9.9M31.2 31.2l.9.9M25.9 32.1l.9-.9M31.2 26.8l.9-.9"
+						stroke="#B45309"
+						stroke-width="0.9"
 						stroke-linecap="round"
 					></path>
 				</svg>
@@ -184,28 +205,27 @@
 					>
 						z
 					</text>
+					<!-- Moon badge: click for the dark theme -->
+					<circle cx="29" cy="29" r="6.5" fill="#1E293B"></circle>
+					<path
+						d="M30.6 25.2a4 4 0 1 0 2.2 6.6a3.2 3.2 0 1 1 -2.2 -6.6z"
+						fill="#FDE68A"
+					></path>
 				</svg>
 			</label>
 		</div>
 		<div class="flex-none">
-			<label for="language-select" class="sr-only">Select language</label>
+			<label for="language-select" class="sr-only">
+				{$t('content.select-language')}
+			</label>
 			<div class="relative">
 				<select
 					id="language-select"
 					bind:value={$locale}
-					class="select select-bordered select-sm bg-base-100/80 backdrop-blur-sm border-primary-200/50 dark:border-primary-800/50 pr-10 font-medium shadow-soft transition-all duration-300 hover:shadow-glow focus:shadow-glow focus:border-primary-500 focus:scale-105 cursor-pointer appearance-none"
-					aria-label="Language selector"
+					class="select select-bordered bg-base-100/80 backdrop-blur-sm border-primary-200/50 dark:border-primary-800/50 pr-10 font-medium shadow-soft transition-all duration-300 hover:shadow-glow focus:shadow-glow focus:border-primary-500 focus:scale-105 cursor-pointer appearance-none"
 				>
 					{#each $locales as value}
-						<option value={value}>
-							{#if value === 'de'}
-								🇩🇪 {$t(`lang.${value}`)}
-							{:else if value === 'en'}
-								🇬🇧 {$t(`lang.${value}`)}
-							{:else}
-								{$t(`lang.${value}`)}
-							{/if}
-						</option>
+						<option value={value}>{$t(`lang.${value}`)}</option>
 					{/each}
 				</select>
 				<!-- Custom dropdown arrow -->
@@ -258,12 +278,13 @@
 			/>
 		</a>
 	</aside>
-	<nav class="grid-flow-col justify-self-end space-x-3">
+	<nav class="grid-flow-col justify-self-end gap-1">
 		<a
 			href={EXTERNAL_URLS.instagram}
 			target="_blank"
 			rel="noopener noreferrer"
-			aria-label="Visit us on Instagram"
+			aria-label={$t('content.instagram')}
+			class="inline-flex p-2.5 rounded-lg hover:bg-base-200 transition-colors"
 		>
 			<svg
 				xmlns="http://www.w3.org/2000/svg"
@@ -282,7 +303,8 @@
 			href={EXTERNAL_URLS.discord}
 			target="_blank"
 			rel="noopener noreferrer"
-			aria-label="Join us on Discord"
+			aria-label={$t('content.discord')}
+			class="inline-flex p-2.5 rounded-lg hover:bg-base-200 transition-colors"
 		>
 			<svg
 				xmlns="http://www.w3.org/2000/svg"
