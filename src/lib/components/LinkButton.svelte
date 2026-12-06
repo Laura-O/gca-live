@@ -1,10 +1,24 @@
 <!-- src/lib/components/LinkButton.svelte -->
 <script lang="ts">
-	export let href: string;
-	export let external: boolean = false;
-	export let variant: 'primary' | 'secondary' | 'outline' | 'ghost' = 'primary';
-	export let ariaLabel: string | undefined = undefined;
-	export let className: string = '';
+	import type { Snippet } from 'svelte';
+
+	interface Props {
+		href: string;
+		external?: boolean;
+		variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
+		ariaLabel?: string;
+		className?: string;
+		children: Snippet;
+	}
+
+	let {
+		href,
+		external = false,
+		variant = 'primary',
+		ariaLabel,
+		className = '',
+		children
+	}: Props = $props();
 
 	const variantClasses = {
 		primary: 'btn-primary shadow-soft hover:shadow-card-hover',
@@ -13,7 +27,9 @@
 		ghost: 'btn-ghost hover:bg-base-200'
 	};
 
-	const computedClasses = `btn ${variantClasses[variant]} transition-all duration-200 ${className}`;
+	const computedClasses = $derived(
+		`btn ${variantClasses[variant]} transition-all duration-200 ${className}`
+	);
 </script>
 
 <a
@@ -24,5 +40,5 @@
 	rel={external ? 'noopener noreferrer' : undefined}
 	aria-label={ariaLabel}
 >
-	<slot />
+	{@render children()}
 </a>

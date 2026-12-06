@@ -69,7 +69,7 @@
 </style>
 
 <script lang="ts">
-	export let size: number = 80;
+	let { size = 80 }: { size?: number } = $props();
 </script>
 
 <div class="cube-container" style="--size: {size}px">

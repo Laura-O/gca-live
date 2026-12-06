@@ -26,5 +26,6 @@
 	"instagram": "GCA on Instagram",
 	"discord": "GCA on Discord",
 	"all-competitions": "All competitions",
-	"competition-description": "Schedule, grouping and information for {{name}}."
+	"competition-description": "Schedule, grouping and information for {{name}}.",
+	"dismiss": "Dismiss notification"
 }

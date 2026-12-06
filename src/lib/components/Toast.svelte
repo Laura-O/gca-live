@@ -2,6 +2,9 @@
 <script lang="ts">
 	import { toasts } from '$lib/stores/toast';
 	import { fly } from 'svelte/transition';
+	import { get } from '$lib/translations';
+
+	const i18n = get();
 
 	const alertClasses = {
 		success: 'alert-success',
@@ -22,8 +25,8 @@
 				<span>{toast.message}</span>
 				<button
 					class="btn btn-sm btn-ghost btn-circle"
-					on:click={() => toasts.dismiss(toast.id)}
-					aria-label="Dismiss notification"
+					onclick={() => toasts.dismiss(toast.id)}
+					aria-label={i18n.t('content.dismiss')}
 				>
 					✕
 				</button>

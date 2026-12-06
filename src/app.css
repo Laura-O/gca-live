@@ -99,6 +99,11 @@
 		@apply border border-neutral-200/50;
 	}
 
+	/* The footer logo is black artwork: invert it on the dark theme */
+	[data-theme='gca-dark'] footer .logo {
+		filter: invert(1);
+	}
+
 	/* Glassmorphism for dark mode */
 	[data-theme='gca-dark'] .modern-card {
 		background: rgba(30, 30, 30, 0.7);
