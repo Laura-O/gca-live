@@ -1,23 +1,36 @@
 <script lang="ts">
 	import { SEO_CONFIG } from '$lib/config';
-	import { locale } from '$lib/translations';
+	import { get } from '$lib/translations';
 
-	export let title: string = '';
-	export let description: string = '';
-	export let url: string = '';
-	export let image: string = '';
-	export let type: 'website' | 'article' = 'website';
+	interface Props {
+		title?: string;
+		description?: string;
+		url?: string;
+		image?: string;
+		type?: 'website' | 'article';
+	}
 
-	$: currentLocale = $locale as 'de' | 'en';
-	$: fullTitle = title
-		? `${title} | ${SEO_CONFIG.siteName}`
-		: SEO_CONFIG.siteName;
-	$: defaultDescription =
-		SEO_CONFIG.defaultDescription[currentLocale] ||
-		SEO_CONFIG.defaultDescription.en;
-	$: metaDescription = description || defaultDescription;
-	$: fullUrl = url ? `${SEO_CONFIG.siteUrl}${url}` : SEO_CONFIG.siteUrl;
-	$: ogImage = image || `${SEO_CONFIG.siteUrl}/logo.png`;
+	let {
+		title = '',
+		description = '',
+		url = '',
+		image = '',
+		type = 'website'
+	}: Props = $props();
+
+	const i18n = get();
+
+	const currentLocale = $derived(i18n.locale === 'en' ? 'en' : 'de');
+	const fullTitle = $derived(
+		title ? `${title} | ${SEO_CONFIG.siteName}` : SEO_CONFIG.siteName
+	);
+	const metaDescription = $derived(
+		description || SEO_CONFIG.defaultDescription[currentLocale]
+	);
+	const fullUrl = $derived(
+		url ? `${SEO_CONFIG.siteUrl}${url}` : SEO_CONFIG.siteUrl
+	);
+	const ogImage = $derived(image || `${SEO_CONFIG.siteUrl}/logo.png`);
 </script>
 
 <svelte:head>

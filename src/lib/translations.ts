@@ -1,10 +1,9 @@
-import i18n, { type Config } from 'sveltekit-i18n';
+import { defineI18n } from 'sveltekit-i18n/kit';
+import { LOCALE_CONFIG, resolveLocale } from '$lib/config';
 import lang from './translations/lang.json';
 
-/** Placeholders the messages use, e.g. {{name}} */
-type Payload = { name?: string; days?: number };
-
-const config: Config<Payload> = {
+export const config = {
+	initLocale: LOCALE_CONFIG.defaultLocale,
 	translations: {
 		en: { lang },
 		de: { lang }
@@ -12,19 +11,26 @@ const config: Config<Payload> = {
 	loaders: [
 		{
 			locale: 'de',
-			key: 'content',
+			namespace: 'content',
 			loader: async () =>
 				(await import('./translations/de/content.json')).default
 		},
 		{
 			locale: 'en',
-			key: 'content',
+			namespace: 'content',
 			loader: async () =>
 				(await import('./translations/en/content.json')).default
 		}
 	]
 };
 
-export const { t, locale, locales, loading, loadTranslations } = new i18n(
-	config
-);
+/**
+ * One i18n instance per request on the server (a shared instance would leak
+ * one visitor's language into another's page), handed to the browser.
+ *
+ * The saved choice always wins and falls back to German, so visitors without
+ * one get German regardless of their browser language, as before.
+ */
+export const { handle, load, use, get } = defineI18n(config, {
+	preferredLocale: (event) => resolveLocale(event.cookies?.get('locale'))
+});

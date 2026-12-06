@@ -1,13 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-@import "tailwindcss";
+@import 'tailwindcss';
 @config "../tailwind.config.js";
 
 @plugin "daisyui";
 
 /* Light theme - sky blue primary, red secondary */
 @plugin "daisyui/theme" {
-	name: "gca-light";
+	name: 'gca-light';
 	default: true;
 	color-scheme: light;
 	--color-base-100: oklch(100% 0 0);
@@ -35,7 +35,7 @@
 
 /* Dark theme - lighter blue primary, coral secondary */
 @plugin "daisyui/theme" {
-	name: "gca-dark";
+	name: 'gca-dark';
 	prefersdark: true;
 	color-scheme: dark;
 	--color-base-100: oklch(10.4% 0 0);
@@ -100,7 +100,7 @@
 	}
 
 	/* Glassmorphism for dark mode */
-	[data-theme="gca-dark"] .modern-card {
+	[data-theme='gca-dark'] .modern-card {
 		background: rgba(30, 30, 30, 0.7);
 		backdrop-filter: blur(12px);
 		-webkit-backdrop-filter: blur(12px);
@@ -108,7 +108,7 @@
 		box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 	}
 
-	[data-theme="gca-dark"] .modern-card:hover {
+	[data-theme='gca-dark'] .modern-card:hover {
 		background: rgba(40, 40, 40, 0.8);
 		border: 1px solid rgba(255, 255, 255, 0.15);
 		box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
@@ -132,7 +132,12 @@
 	.shimmer::after {
 		content: '';
 		@apply absolute inset-0;
-		background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+		background: linear-gradient(
+			90deg,
+			transparent,
+			rgba(255, 255, 255, 0.1),
+			transparent
+		);
 		animation: shimmer 2s infinite;
 	}
 }

@@ -1,16 +1,6 @@
-import { loadTranslations } from '$lib/translations';
 import type { LayoutLoad } from './$types';
+import { load as i18nLoad } from '$lib/translations';
 
-export const load: LayoutLoad = async ({ url, data }) => {
-	const { pathname } = url;
-
-	// Use locale from server load data
-	const initLocale = data.locale || 'de';
-
-	await loadTranslations(initLocale, pathname); // keep this just before the `return`
-
-	// Pass through server data (theme, locale)
-	return {
-		...data
-	};
-};
+// Builds the browser's i18n instance from the server's hand-off; other
+// server data (theme) passes through.
+export const load: LayoutLoad = (event) => i18nLoad(event);

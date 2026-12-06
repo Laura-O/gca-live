@@ -1,13 +1,15 @@
 <script lang="ts">
-	export let data;
 	import CompetitionCard from '$lib/components/CompetitionCard.svelte';
 	import SEO from '$lib/components/SEO.svelte';
-	import { t } from '$lib/translations';
-	const { competition } = data;
+	import { get } from '$lib/translations';
 
-	$: competitionDescription = $t('content.competition-description', {
-		name: competition.name
-	});
+	let { data } = $props();
+	const i18n = get();
+
+	const competition = $derived(data.competition);
+	const competitionDescription = $derived(
+		i18n.t('content.competition-description', { name: competition.name })
+	);
 </script>
 
 <SEO
@@ -37,7 +39,7 @@
 				d="M15.75 19.5 8.25 12l7.5-7.5"
 			/>
 		</svg>
-		{$t('content.all-competitions')}
+		{i18n.t('content.all-competitions')}
 	</a>
 	<CompetitionCard
 		competition={competition}

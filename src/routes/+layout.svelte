@@ -1,8 +1,7 @@
 <script lang="ts">
-	import { t, locales, locale } from '$lib/translations';
+	import { use } from '$lib/translations';
 	import { THEME_CONFIG, EXTERNAL_URLS, type Theme } from '$lib/config';
-	import { onMount } from 'svelte';
-	import { browser } from '$app/env';
+	import { onMount, untrack } from 'svelte';
 	import { page } from '$app/state';
 	import { fade } from 'svelte/transition';
 	import Toast from '$lib/components/Toast.svelte';
@@ -11,13 +10,16 @@
 
 	import '../app.css';
 
-	export let data;
+	let { data, children } = $props();
+
+	// Provides this request's i18n instance to every component below.
+	const i18n = use(() => data);
 
 	const { defaultTheme, darkTheme, cookieMaxAge } = THEME_CONFIG;
 
 	// The server knows only a saved theme; without one, app.html picks the
 	// device setting before paint, so read the result once mounted.
-	let isDarkTheme: boolean = data.theme === darkTheme;
+	let isDarkTheme = $state(untrack(() => data.theme) === darkTheme);
 
 	onMount(() => {
 		isDarkTheme = document.documentElement.dataset.theme === darkTheme;
@@ -33,11 +35,16 @@
 		isDarkTheme = dark;
 	}
 
-	// Keep the language choice across visits and tell assistive tech about it.
-	$: if (browser && $locale) {
-		document.cookie = `locale=${$locale}; max-age=${cookieMaxAge}; path=/; SameSite=Lax`;
-		document.documentElement.lang = $locale;
+	// Save the choice for the server's next render, then switch this tab.
+	function set_locale(value: string) {
+		document.cookie = `locale=${value}; max-age=${cookieMaxAge}; path=/; SameSite=Lax`;
+		i18n.locale = value as typeof i18n.locale;
 	}
+
+	// Tell assistive tech which language the page is in.
+	$effect(() => {
+		if (i18n.locale) document.documentElement.lang = i18n.locale;
+	});
 </script>
 
 <!-- Subtle background -->
@@ -47,7 +54,7 @@
 	href="#main-content"
 	class="sr-only focus:not-sr-only focus:absolute focus:z-skip-link focus:p-4 focus:bg-primary focus:text-white focus:rounded-lg focus:top-4 focus:left-4 focus:shadow-soft"
 >
-	{$t('content.skip-to-content') || 'Skip to main content'}
+	{i18n.t('content.skip-to-content') || 'Skip to main content'}
 </a>
 
 <nav
@@ -72,16 +79,16 @@
 			<label
 				class="swap swap-rotate"
 				title={isDarkTheme
-					? $t('content.theme-to-light')
-					: $t('content.theme-to-dark')}
+					? i18n.t('content.theme-to-light')
+					: i18n.t('content.theme-to-dark')}
 			>
 				<input
 					type="checkbox"
 					checked={isDarkTheme}
-					on:change={(event) => set_theme(event.currentTarget.checked)}
+					onchange={(event) => set_theme(event.currentTarget.checked)}
 					aria-label={isDarkTheme
-						? $t('content.theme-to-light')
-						: $t('content.theme-to-dark')}
+						? i18n.t('content.theme-to-light')
+						: i18n.t('content.theme-to-dark')}
 				/>
 				<!-- Awake sloth (shown in dark mode → click to switch to light) -->
 				<svg
@@ -216,16 +223,17 @@
 		</div>
 		<div class="flex-none">
 			<label for="language-select" class="sr-only">
-				{$t('content.select-language')}
+				{i18n.t('content.select-language')}
 			</label>
 			<div class="relative">
 				<select
 					id="language-select"
-					bind:value={$locale}
+					value={i18n.locale}
+					onchange={(event) => set_locale(event.currentTarget.value)}
 					class="select select-bordered bg-base-100/80 backdrop-blur-sm border-primary-200/50 dark:border-primary-800/50 pr-10 font-medium shadow-soft transition-all duration-300 hover:shadow-glow focus:shadow-glow focus:border-primary-500 focus:scale-105 cursor-pointer appearance-none"
 				>
-					{#each $locales as value}
-						<option value={value}>{$t(`lang.${value}`)}</option>
+					{#each i18n.locales as value}
+						<option value={value}>{i18n.t(`lang.${value}`)}</option>
 					{/each}
 				</select>
 				<!-- Custom dropdown arrow -->
@@ -254,7 +262,7 @@
 <main id="main-content" class="pb-20">
 	{#key page.url.pathname}
 		<div in:fade={{ duration: 150, delay: 150 }} out:fade={{ duration: 150 }}>
-			<slot />
+			{@render children()}
 		</div>
 	{/key}
 </main>
@@ -283,7 +291,7 @@
 			href={EXTERNAL_URLS.instagram}
 			target="_blank"
 			rel="noopener noreferrer"
-			aria-label={$t('content.instagram')}
+			aria-label={i18n.t('content.instagram')}
 			class="inline-flex p-2.5 rounded-lg hover:bg-base-200 transition-colors"
 		>
 			<svg
@@ -303,7 +311,7 @@
 			href={EXTERNAL_URLS.discord}
 			target="_blank"
 			rel="noopener noreferrer"
-			aria-label={$t('content.discord')}
+			aria-label={i18n.t('content.discord')}
 			class="inline-flex p-2.5 rounded-lg hover:bg-base-200 transition-colors"
 		>
 			<svg
