@@ -5,7 +5,9 @@
 	import { t } from '$lib/translations';
 	const { competition } = data;
 
-	$: competitionDescription = `${$t('content.schedule')} and information for ${competition.name}. View details, schedule, and competition groups.`;
+	$: competitionDescription = $t('content.competition-description', {
+		name: competition.name
+	});
 </script>
 
 <SEO
@@ -15,6 +17,31 @@
 	type="article"
 />
 
-<div class="min-h-[70vh] flex items-center justify-center p-6">
-	<CompetitionCard competition={competition} showQRButton={true} />
+<div class="container mx-auto max-w-card px-6 py-8">
+	<a
+		href="/"
+		class="btn btn-ghost -ml-4 mb-6 text-base-content/70 hover:text-base-content"
+	>
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			fill="none"
+			viewBox="0 0 24 24"
+			stroke-width="2"
+			stroke="currentColor"
+			class="size-4"
+			aria-hidden="true"
+		>
+			<path
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				d="M15.75 19.5 8.25 12l7.5-7.5"
+			/>
+		</svg>
+		{$t('content.all-competitions')}
+	</a>
+	<CompetitionCard
+		competition={competition}
+		showQRButton={true}
+		headingLevel="h1"
+	/>
 </div>

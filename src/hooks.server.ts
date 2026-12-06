@@ -1,15 +1,13 @@
-import { themes } from '$lib/themes';
+import type { Handle } from '@sveltejs/kit/hooks';
+import { resolveLocale, resolveTheme, THEME_CONFIG } from '$lib/config';
 
-export const handle = async ({ event, resolve }) => {
-	const theme = event.cookies.get('theme');
+export const handle: Handle = async ({ event, resolve }) => {
+	const lang = resolveLocale(event.cookies.get('locale'));
+	const theme =
+		resolveTheme(event.cookies.get('theme')) ?? THEME_CONFIG.defaultTheme;
 
-	if (!theme || !themes.includes(theme)) {
-		return await resolve(event);
-	}
-
-	return await resolve(event, {
-		transformPageChunk: ({ html }) => {
-			return html.replace('data-theme=""', `data-theme="${theme}"`);
-		}
+	return resolve(event, {
+		transformPageChunk: ({ html }) =>
+			html.replace('%gca.lang%', lang).replace('%gca.theme%', theme)
 	});
 };

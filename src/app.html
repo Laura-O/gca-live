@@ -1,7 +1,15 @@
 <!doctype html>
-<html data-theme="gca-light" lang="en">
+<html lang="%gca.lang%" data-theme="%gca.theme%">
 	<head>
 		<meta charset="utf-8" />
+		<script>
+			// No saved theme: follow the device setting before first paint.
+			if (
+				!/(?:^|; )theme=/.test(document.cookie) &&
+				matchMedia('(prefers-color-scheme: dark)').matches
+			)
+				document.documentElement.dataset.theme = 'gca-dark';
+		</script>
 		<link rel="icon" href="%sveltekit.assets%/favicon.png" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 
@@ -10,7 +18,10 @@
 		<meta name="apple-mobile-web-app-capable" content="yes" />
 		<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 		<meta name="apple-mobile-web-app-title" content="GCA Live" />
-		<link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon.png" />
+		<link
+			rel="apple-touch-icon"
+			href="%sveltekit.assets%/apple-touch-icon.png"
+		/>
 
 		<!-- PWA Manifest -->
 		<link rel="manifest" href="%sveltekit.assets%/manifest.json" />

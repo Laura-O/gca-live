@@ -24,8 +24,30 @@
 			{$t('content.comp') || 'Competitions'}
 		</h1>
 		<p class="text-lg text-base-content/70">
-			Live Rubik's Cube competitions in Germany
+			{$t('content.subtitle')}
 		</p>
+	</div>
+
+	<!-- Filter Section -->
+	<div class="flex flex-wrap items-center justify-center gap-3 mb-10">
+		<label for="days" class="text-sm font-medium text-base-content/70">
+			{$t('content.days-label')}
+		</label>
+		<select
+			id="days"
+			class="select select-bordered select-primary w-40 shadow-soft transition-all duration-200 focus:shadow-card-hover"
+			on:change={updateDays}
+		>
+			<option value="7" selected={data.days === 7}>
+				{$t('content.days-7')}
+			</option>
+			<option value="30" selected={data.days === 30}>
+				{$t('content.days-30')}
+			</option>
+			<option value="90" selected={data.days === 90}>
+				{$t('content.days-90')}
+			</option>
+		</select>
 	</div>
 
 	<!-- Competition Grid -->
@@ -52,27 +74,5 @@
 				<CompetitionCard competition={competition} showQRButton={false} />
 			{/each}
 		{/if}
-	</div>
-
-	<!-- Filter Section -->
-	<div class="flex flex-col items-center gap-4">
-		<label for="days" class="text-sm font-medium text-base-content/70">
-			{$t('content.days-label')}
-		</label>
-		<select
-			id="days"
-			class="select select-bordered select-primary w-full max-w-xs shadow-soft transition-all duration-200 focus:shadow-card-hover"
-			on:change={updateDays}
-		>
-			<option value="7" selected={data.days === 7}
-				>{$t('content.days-7')}</option
-			>
-			<option value="30" selected={data.days === 30}
-				>{$t('content.days-30')}</option
-			>
-			<option value="90" selected={data.days === 90}
-				>{$t('content.days-90')}</option
-			>
-		</select>
 	</div>
 </div>

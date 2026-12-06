@@ -17,5 +17,14 @@
 	"back-home": "Zurück zur Startseite",
 	"loading": "Wird geladen...",
 	"skip-to-content": "Zum Hauptinhalt springen",
-	"qr-downloaded": "QR-Code erfolgreich heruntergeladen!"
+	"qr-downloaded": "QR-Code erfolgreich heruntergeladen!",
+	"subtitle": "Live-Rubik’s-Cube-Wettbewerbe in Deutschland",
+	"wca-live-new": "WCA Live (neu)",
+	"theme-to-dark": "Dunkles Design aktivieren",
+	"theme-to-light": "Helles Design aktivieren",
+	"select-language": "Sprache wählen",
+	"instagram": "GCA auf Instagram",
+	"discord": "GCA auf Discord",
+	"all-competitions": "Alle Wettbewerbe",
+	"competition-description": "Zeitplan, Gruppierung und Informationen zu {{name}}."
 }
