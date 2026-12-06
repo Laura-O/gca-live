@@ -27,6 +27,9 @@
 		const new_theme: Theme = dark ? darkTheme : defaultTheme;
 		document.cookie = `theme=${new_theme}; max-age=${cookieMaxAge}; path=/; SameSite=Lax`;
 		document.documentElement.dataset.theme = new_theme;
+		document
+			.querySelector('meta[name="theme-color"]')
+			?.setAttribute('content', THEME_CONFIG.toolbarColors[new_theme]);
 		isDarkTheme = dark;
 	}
 

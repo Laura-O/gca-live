@@ -2,7 +2,7 @@ import i18n, { type Config } from 'sveltekit-i18n';
 import lang from './translations/lang.json';
 
 /** Placeholders the messages use, e.g. {{name}} */
-type Payload = { name?: string };
+type Payload = { name?: string; days?: number };
 
 const config: Config<Payload> = {
 	translations: {

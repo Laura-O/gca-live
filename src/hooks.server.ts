@@ -8,6 +8,9 @@ export const handle: Handle = async ({ event, resolve }) => {
 
 	return resolve(event, {
 		transformPageChunk: ({ html }) =>
-			html.replace('%gca.lang%', lang).replace('%gca.theme%', theme)
+			html
+				.replace('%gca.lang%', lang)
+				.replace('%gca.theme%', theme)
+				.replace('%gca.toolbarColor%', THEME_CONFIG.toolbarColors[theme])
 	});
 };

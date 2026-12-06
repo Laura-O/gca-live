@@ -4,7 +4,7 @@
 	"schedule": "Schedule",
 	"info": "Information",
 	"nocomps-title": "No Competitions",
-	"nocomps-content": "Unfortunately, there are no competitions in Germany over the next 7 days.",
+	"nocomps-content": "Unfortunately, there are no competitions in Germany over the next {{days}} days.",
 	"wca-page": "WCA Website",
 	"show-qr-code": "Show QR code",
 	"close": "Close",

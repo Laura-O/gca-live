@@ -102,6 +102,15 @@ export const THEME_CONFIG = {
 	darkTheme: 'gca-dark' as const,
 
 	/**
+	 * Browser toolbar colour (<meta name="theme-color">) per theme,
+	 * matching the header background so the toolbar blends in
+	 */
+	toolbarColors: {
+		'gca-light': '#ffffff',
+		'gca-dark': '#040404'
+	},
+
+	/**
 	 * Cookie max age (1 year in seconds)
 	 */
 	cookieMaxAge: 60 * 60 * 24 * 365
