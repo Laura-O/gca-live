@@ -2,8 +2,9 @@ name: Import WCA Export
 
 on:
   schedule:
-    # Run daily at 6:00 UTC (after WCA updates their export around 5:00 UTC)
-    - cron: '0 6 * * *'
+    # Daily, after the WCA export appears (around 00:30 UTC). An odd minute,
+    # because GitHub delays scheduled runs most at the top of the hour.
+    - cron: '17 6 * * *'
   workflow_dispatch:
     inputs:
       force:
