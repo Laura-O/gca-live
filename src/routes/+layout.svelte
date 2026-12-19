@@ -24,22 +24,17 @@
 	<div
 		class="mx-auto flex h-14 max-w-3xl items-center justify-between gap-4 px-4 sm:px-6"
 	>
-		<a href="/" class="flex items-center gap-2.5">
-			<img
-				src="/logo.webp"
-				alt="GCA"
-				width="1254"
-				height="454"
-				class="logo-light h-7 w-auto"
-			/>
-			<img
-				src="/logo-dark.webp"
-				alt="GCA"
-				width="1254"
-				height="454"
-				class="logo-dark h-7 w-auto"
-			/>
-			<span class="font-display text-xl font-bold">Live</span>
+		<a
+			href="/"
+			class="wordmark flex items-center p-2 -ml-2 rounded-lg hover:bg-base-200 transition-colors"
+		>
+			<span class="text-2xl tracking-tight select-none">
+				<span class="font-extrabold text-base-content">GCA</span>
+				<span
+					class="inline-block w-1.5 h-1.5 rounded-full bg-red-600 mx-1 mb-0.5 align-middle"
+				></span>
+				<span class="font-bold text-base-content/60 text-xl">Live</span>
+			</span>
 		</a>
 		<div class="flex items-center gap-2">
 			<ThemeToggle theme={data.theme} />

@@ -111,14 +111,15 @@
 		outline-offset: 2px;
 	}
 
-	/* The GCA logo has black letters: the dark theme shows a copy with white
-	   letters (static/logo-dark.webp), the cube keeps its red and gold. */
-	.logo-dark,
-	[data-theme='gca-dark'] .logo-light {
-		display: none;
+	/* The header wordmark keeps its original lettering (the system font)
+	   rather than Barlow. */
+	.wordmark {
+		font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 	}
-	[data-theme='gca-dark'] .logo-dark {
-		display: block;
+
+	/* The footer logo is black artwork: invert it on the dark theme */
+	[data-theme='gca-dark'] footer .logo {
+		filter: invert(1);
 	}
 }
 

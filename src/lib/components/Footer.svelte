@@ -29,19 +29,9 @@
 				class="shrink-0"
 			>
 				<img
-					src="/logo.webp"
-					alt="GCA"
-					width="1254"
-					height="454"
-					class="logo-light h-8 w-auto"
-					loading="lazy"
-				/>
-				<img
-					src="/logo-dark.webp"
-					alt="GCA"
-					width="1254"
-					height="454"
-					class="logo-dark h-8 w-auto"
+					src="/logo.png"
+					class="logo h-8 transition-all duration-200"
+					alt="GCA Logo"
 					loading="lazy"
 				/>
 			</a>
