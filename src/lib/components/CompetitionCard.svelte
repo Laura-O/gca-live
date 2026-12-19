@@ -44,8 +44,10 @@
 	}
 </script>
 
-<div class="modern-card w-full max-w-card overflow-hidden group">
-	<div class="card-body items-center text-center p-6">
+<!-- A column, so the links sit at the bottom: next to a card with a longer
+     title, the buttons still line up. -->
+<div class="modern-card flex flex-col w-full max-w-card overflow-hidden group">
+	<div class="card-body flex-1 items-center text-center p-6">
 		<svelte:element
 			this={headingLevel}
 			class="card-title text-xl font-semibold mb-4"
@@ -61,7 +63,7 @@
 				{competition.name}
 			{/if}
 		</svelte:element>
-		<ul class="my-4 space-y-3 flex flex-col items-center w-full">
+		<ul class="mt-auto mb-4 pt-4 space-y-3 flex flex-col items-center w-full">
 			<li class="w-full max-w-xs">
 				<LinkButton
 					href={EXTERNAL_URLS.wcaLive(competition.id)}
