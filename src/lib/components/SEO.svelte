@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { SEO_CONFIG } from '$lib/config';
+	import { EXTERNAL_URLS, SEO_CONFIG } from '$lib/config';
 	import { get } from '$lib/translations';
 
 	interface Props {
@@ -31,12 +31,23 @@
 		url ? `${SEO_CONFIG.siteUrl}${url}` : SEO_CONFIG.siteUrl
 	);
 	const ogImage = $derived(image || `${SEO_CONFIG.siteUrl}/logo.png`);
+
+	// Svelte does not evaluate {expressions} inside a <script> element, so the
+	// structured data is written as one string. `<` is escaped so no value can
+	// close the element early.
+	const jsonLd = JSON.stringify({
+		'@context': 'https://schema.org',
+		'@type': 'Organization',
+		name: SEO_CONFIG.organization.name,
+		url: SEO_CONFIG.organization.url,
+		logo: SEO_CONFIG.organization.logo,
+		sameAs: [EXTERNAL_URLS.instagram, EXTERNAL_URLS.discord]
+	}).replaceAll('<', '\\u003c');
 </script>
 
 <svelte:head>
 	<!-- Primary Meta Tags -->
 	<title>{fullTitle}</title>
-	<meta name="title" content={fullTitle} />
 	<meta name="description" content={metaDescription} />
 
 	<!-- Open Graph / Facebook -->
@@ -52,13 +63,13 @@
 	/>
 
 	<!-- Twitter -->
-	<meta property="twitter:card" content="summary_large_image" />
-	<meta property="twitter:url" content={fullUrl} />
-	<meta property="twitter:title" content={fullTitle} />
-	<meta property="twitter:description" content={metaDescription} />
-	<meta property="twitter:image" content={ogImage} />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:url" content={fullUrl} />
+	<meta name="twitter:title" content={fullTitle} />
+	<meta name="twitter:description" content={metaDescription} />
+	<meta name="twitter:image" content={ogImage} />
 	{#if SEO_CONFIG.twitterHandle}
-		<meta property="twitter:site" content={`@${SEO_CONFIG.twitterHandle}`} />
+		<meta name="twitter:site" content={`@${SEO_CONFIG.twitterHandle}`} />
 	{/if}
 
 	<!-- Canonical URL -->
@@ -73,17 +84,6 @@
 	<meta name="author" content={SEO_CONFIG.organization.name} />
 
 	<!-- Structured Data (JSON-LD) -->
-	<script type="application/ld+json">
-		{JSON.stringify({
-			'@context': 'https://schema.org',
-			'@type': 'Organization',
-			name: SEO_CONFIG.organization.name,
-			url: SEO_CONFIG.organization.url,
-			logo: SEO_CONFIG.organization.logo,
-			sameAs: [
-				'https://www.instagram.com/germancubeassociation/',
-				'https://discord.gg/wvSPg8k9'
-			]
-		})}
-	</script>
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -- built from constants above -->
+	{@html `<script type="application/ld+json">${jsonLd}</script>`}
 </svelte:head>

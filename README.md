@@ -5,19 +5,19 @@ Upcoming Rubik's Cube competitions in Germany, with links to WCA Live, groups, s
 ## How it works
 
 ```
-GitHub Actions (daily 06:00 UTC) → WCA results export → Neon Postgres → SvelteKit on Vercel
+GitHub Actions (daily 06:17 UTC) → WCA results export → Neon Postgres → SvelteKit on Vercel
 ```
 
-- `scripts/import-wca-export.ts` downloads the [WCA results export](https://www.worldcubeassociation.org/export/results) and replaces the `wca_competitions` table with the current, not cancelled competitions in Germany. The workflow `.github/workflows/import-wca-export.yml` runs it daily; _Run workflow_ with _force_ re-imports.
+- `scripts/import-wca-export.ts` downloads the [WCA results export](https://www.worldcubeassociation.org/export/results) and replaces the `wca_competitions` table with all competitions in Germany that are not cancelled (past ones too, so their pages keep working). The workflow `.github/workflows/import-wca-export.yml` runs it daily; _Run workflow_ with _force_ re-imports.
 - The app reads that table on every request (no cache) and shows the export date in the footer.
 - German and English, light and dark theme; both choices are saved in cookies.
 
 ## Development
 
-Requires Node.js 22.
+Requires Node.js 22 (`nvm use` reads `.nvmrc`).
 
 ```bash
-npm install --legacy-peer-deps
+npm install
 cp .env.example .env   # then fill in DATABASE_URL
 npm run dev            # http://localhost:5173
 ```

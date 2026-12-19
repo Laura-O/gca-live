@@ -13,9 +13,3 @@ export interface Competition {
 	latitude?: number;
 	longitude?: number;
 }
-
-export interface CompetitionsResponse {
-	competitions: Competition[];
-	days: number;
-	validationError?: string;
-}

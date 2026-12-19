@@ -15,7 +15,6 @@
 	"error-404": "Page not found",
 	"error-500": "Internal server error",
 	"back-home": "Go back home",
-	"loading": "Loading...",
 	"skip-to-content": "Skip to main content",
 	"qr-downloaded": "QR code downloaded successfully!",
 	"subtitle": "Live Rubik’s Cube competitions in Germany",
@@ -28,5 +27,11 @@
 	"all-competitions": "All competitions",
 	"competition-description": "Schedule, grouping and information for {{name}}.",
 	"dismiss": "Dismiss notification",
-	"data-date": "Data as of {{date}}"
+	"data-date": "Data as of {{date}}",
+	"qr-code": "QR code for {{name}}",
+	"qr-error": "The QR code could not be created. Please try again later.",
+	"qr-generating": "Creating QR code…",
+	"download": "Download",
+	"error-title": "Error {{status}}",
+	"error-description": "Something went wrong."
 }

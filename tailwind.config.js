@@ -97,8 +97,7 @@ export default {
 			animation: {
 				'fade-in': 'fadeIn 0.5s ease-in-out',
 				'slide-up': 'slideUp 0.4s ease-out',
-				'scale-in': 'scaleIn 0.3s ease-out',
-				shimmer: 'shimmer 2s linear infinite'
+				'scale-in': 'scaleIn 0.3s ease-out'
 			},
 			keyframes: {
 				fadeIn: {
@@ -112,10 +111,6 @@ export default {
 				scaleIn: {
 					'0%': { transform: 'scale(0.9)', opacity: '0' },
 					'100%': { transform: 'scale(1)', opacity: '1' }
-				},
-				shimmer: {
-					'0%': { backgroundPosition: '-1000px 0' },
-					'100%': { backgroundPosition: '1000px 0' }
 				}
 			},
 			// Backdrop blur for glassmorphism
@@ -124,47 +119,5 @@ export default {
 			}
 		}
 	},
-	plugins: [],
-	daisyui: {
-		themes: [
-			{
-				light: {
-					primary: '#0ea5e9',
-					'primary-content': '#ffffff',
-					secondary: '#ef4444',
-					'secondary-content': '#ffffff',
-					accent: '#0369a1',
-					'accent-content': '#ffffff',
-					neutral: '#262626',
-					'neutral-content': '#fafafa',
-					'base-100': '#ffffff',
-					'base-200': '#f5f5f5',
-					'base-300': '#e5e5e5',
-					'base-content': '#171717',
-					info: '#0ea5e9',
-					success: '#10b981',
-					warning: '#f59e0b',
-					error: '#ef4444'
-				},
-				dark: {
-					primary: '#38bdf8',
-					'primary-content': '#0c4a6e',
-					secondary: '#f87171',
-					'secondary-content': '#7f1d1d',
-					accent: '#0ea5e9',
-					'accent-content': '#082f49',
-					neutral: '#171717',
-					'neutral-content': '#fafafa',
-					'base-100': '#0a0a0a',
-					'base-200': '#171717',
-					'base-300': '#262626',
-					'base-content': '#fafafa',
-					info: '#38bdf8',
-					success: '#34d399',
-					warning: '#fbbf24',
-					error: '#fca5a5'
-				}
-			}
-		]
-	}
+	plugins: []
 };

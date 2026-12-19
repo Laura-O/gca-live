@@ -166,7 +166,7 @@ export const SEO_CONFIG = {
 	 */
 	defaultDescription: {
 		en: "View live Rubik's Cube competitions in Germany. Get real-time updates, schedules, and competition information from the German Cube Association.",
-		de: "Verfolgen Sie Live-Rubik's Cube-Wettbewerbe in Deutschland. Erhalten Sie Echtzeit-Updates, Zeitpläne und Wettbewerbsinformationen vom German Cube Association."
+		de: "Verfolgen Sie Live-Rubik's Cube-Wettbewerbe in Deutschland. Erhalten Sie Echtzeit-Updates, Zeitpläne und Wettbewerbsinformationen von der German Cube Association."
 	},
 
 	/**

@@ -1,6 +1,6 @@
 /**
- * Daily import of the WCA results export: replaces wca_competitions with the
- * current, not cancelled competitions in Germany. Run by
+ * Daily import of the WCA results export: replaces wca_competitions with all
+ * competitions in Germany that are not cancelled, past ones included. Run by
  * .github/workflows/import-wca-export.yml; tables come from
  * src/lib/server/db/schema.ts (`npm run db:push`).
  */

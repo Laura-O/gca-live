@@ -4,7 +4,8 @@
 	import { toasts } from '$lib/stores/toast';
 	import { get } from '$lib/translations';
 
-	let { url }: { url: string } = $props(); // URL to encode in the QR code
+	/** The URL to encode, and the name the QR code is for (its alt text). */
+	let { url, name }: { url: string; name: string } = $props();
 	const i18n = get();
 
 	let qrCodeDataUrl: string | undefined = $state();
@@ -25,9 +26,7 @@
 				qrCodeDataUrl = dataUrl;
 				hasError = false;
 			})
-			.catch((_err) => {
-				// In production, you might want to send this to an error tracking service
-				// like Sentry or LogRocket
+			.catch(() => {
 				hasError = true;
 				qrCodeDataUrl = undefined;
 			});
@@ -53,18 +52,26 @@
 <div class="flex flex-col items-center gap-4">
 	{#if hasError}
 		<div class="alert alert-error">
-			<span>Failed to generate QR code. Please try again later.</span>
+			<span>{i18n.t('content.qr-error')}</span>
 		</div>
 	{:else if qrCodeDataUrl}
 		<div
 			class="rounded-lg overflow-hidden border-2 border-neutral-300 dark:border-neutral-600"
 		>
-			<img src={qrCodeDataUrl} alt="QR Code" class="w-48 h-48 bg-white" />
+			<img
+				src={qrCodeDataUrl}
+				alt={i18n.t('content.qr-code', { name })}
+				class="w-48 h-48 bg-white"
+			/>
 		</div>
 		<p class="text-xs text-base-content/50 break-all max-w-48 text-center">
 			{url}
 		</p>
-		<button class="btn btn-primary gap-2" onclick={downloadQRCode}>
+		<button
+			type="button"
+			class="btn btn-primary gap-2"
+			onclick={downloadQRCode}
+		>
 			<svg
 				xmlns="http://www.w3.org/2000/svg"
 				fill="none"
@@ -72,6 +79,7 @@
 				stroke-width="2"
 				stroke="currentColor"
 				class="w-5 h-5"
+				aria-hidden="true"
 			>
 				<path
 					stroke-linecap="round"
@@ -79,9 +87,9 @@
 					d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"
 				></path>
 			</svg>
-			Download
+			{i18n.t('content.download')}
 		</button>
 	{:else}
-		<p>Generating QR Code...</p>
+		<p>{i18n.t('content.qr-generating')}</p>
 	{/if}
 </div>

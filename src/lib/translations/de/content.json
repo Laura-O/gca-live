@@ -15,7 +15,6 @@
 	"error-404": "Seite nicht gefunden",
 	"error-500": "Interner Serverfehler",
 	"back-home": "Zurück zur Startseite",
-	"loading": "Wird geladen...",
 	"skip-to-content": "Zum Hauptinhalt springen",
 	"qr-downloaded": "QR-Code erfolgreich heruntergeladen!",
 	"subtitle": "Live-Rubik’s-Cube-Wettbewerbe in Deutschland",
@@ -28,5 +27,11 @@
 	"all-competitions": "Alle Wettbewerbe",
 	"competition-description": "Zeitplan, Gruppierung und Informationen zu {{name}}.",
 	"dismiss": "Hinweis schließen",
-	"data-date": "Datenstand: {{date}}"
+	"data-date": "Datenstand: {{date}}",
+	"qr-code": "QR-Code für {{name}}",
+	"qr-error": "Der QR-Code konnte nicht erstellt werden. Bitte versuchen Sie es später erneut.",
+	"qr-generating": "QR-Code wird erstellt …",
+	"download": "Herunterladen",
+	"error-title": "Fehler {{status}}",
+	"error-description": "Etwas ist schiefgelaufen."
 }

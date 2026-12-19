@@ -1,5 +1,5 @@
-<!-- src/lib/CompetitionCard.svelte -->
 <script lang="ts">
+	import { createFocusTrap } from 'focus-trap';
 	import { get } from '$lib/translations';
 	import type { Competition } from '$lib/types/competition';
 	import { EXTERNAL_URLS } from '$lib/config';
@@ -25,6 +25,22 @@
 
 	function closeModal() {
 		isModalOpen = false;
+	}
+
+	/**
+	 * Keeps keyboard focus inside the QR code dialog while it is open, closes
+	 * it on Escape, and hands focus back to the button that opened it.
+	 * Outside clicks pass through, so a toast can still be dismissed; the
+	 * backdrop closes the dialog itself.
+	 */
+	function focusTrap(node: HTMLElement) {
+		const trap = createFocusTrap(node, {
+			fallbackFocus: node,
+			allowOutsideClick: true,
+			onDeactivate: closeModal
+		});
+		trap.activate();
+		return { destroy: () => trap.deactivate() };
 	}
 </script>
 
@@ -114,6 +130,7 @@
 						stroke-width="1.5"
 						stroke="currentColor"
 						class="size-6"
+						aria-hidden="true"
 					>
 						<path
 							stroke-linecap="round"
@@ -133,19 +150,24 @@
 </div>
 {#if isModalOpen}
 	<div class="fixed inset-0 z-50 flex items-center justify-center">
-		<!-- Backdrop -->
+		<!-- Backdrop: a mouse shortcut; the keyboard closes with Escape -->
+		<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 		<div
 			class="absolute inset-0 bg-black/50 backdrop-blur-sm"
 			onclick={closeModal}
-			onkeydown={(e) => e.key === 'Escape' && closeModal()}
-			role="button"
-			tabindex="-1"
 		></div>
-		<!-- Modal content -->
 		<div
 			class="relative z-10 bg-base-100 rounded-xl p-6 shadow-xl max-w-sm mx-4"
+			role="dialog"
+			aria-modal="true"
+			aria-label={i18n.t('content.qr-code', { name: competition.name })}
+			tabindex="-1"
+			use:focusTrap
 		>
-			<QRCode url={EXTERNAL_URLS.gcaLive(competition.id)} />
+			<QRCode
+				url={EXTERNAL_URLS.gcaLive(competition.id)}
+				name={competition.name}
+			/>
 			<div class="mt-4 flex justify-center">
 				<button type="button" class="btn btn-primary" onclick={closeModal}>
 					{i18n.t('content.close')}
