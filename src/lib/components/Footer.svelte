@@ -17,14 +17,15 @@
 </script>
 
 <footer
-	class="footer fixed bottom-0 z-40 bg-base-100/95 backdrop-blur-md border-t border-primary-200/50 dark:border-primary-800/50 shadow-[0_-2px_10px_rgba(0,0,0,0.05)] p-4 grid grid-cols-2 justify-items-stretch"
+	class="footer fixed bottom-0 z-40 bg-base-100/95 backdrop-blur-md border-t border-primary-200/50 dark:border-primary-800/50 shadow-[0_-2px_10px_rgba(0,0,0,0.05)] p-4 grid grid-cols-[1fr_auto] items-center"
 >
-	<aside class="grid-flow-col items-center gap-3">
+	<!-- Logo, then the data date beside it, set off by a thin rule -->
+	<aside class="flex items-center gap-3">
 		<a
 			href={EXTERNAL_URLS.gcaWebsite}
 			target="_blank"
 			rel="noopener noreferrer"
-			class="flex items-center mb-4 sm:mb-0 space-x-3 rtl:space-x-reverse"
+			class="shrink-0"
 		>
 			<img
 				src="/logo.png"
@@ -34,12 +35,14 @@
 			/>
 		</a>
 		{#if formattedDate}
-			<p class="text-xs text-base-content/60">
+			<p
+				class="border-l border-base-content/15 pl-3 text-xs leading-tight text-base-content/60 whitespace-nowrap"
+			>
 				{i18n.t('content.data-date', { date: formattedDate })}
 			</p>
 		{/if}
 	</aside>
-	<nav class="grid-flow-col justify-self-end gap-1">
+	<nav class="flex items-center gap-1">
 		<a
 			href={EXTERNAL_URLS.instagram}
 			target="_blank"
