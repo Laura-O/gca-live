@@ -32,7 +32,7 @@
 		],
 		[EXTERNAL_URLS.wcaSchedule(competition.id), i18n.t('content.schedule')],
 		[EXTERNAL_URLS.wcaInfo(competition.id), i18n.t('content.info')],
-		[EXTERNAL_URLS.wcaLiveNew(competition.id), i18n.t('content.wca-live-new')]
+		[EXTERNAL_URLS.wcaLiveOld(competition.id), i18n.t('content.wca-live-old')]
 	]);
 
 	let isModalOpen = $state(false);

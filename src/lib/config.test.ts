@@ -11,17 +11,17 @@ import {
 
 describe('Configuration', () => {
 	describe('EXTERNAL_URLS', () => {
-		it('should generate correct WCA Live URL', () => {
+		it('should generate the WCA Live URL on the WCA website', () => {
 			const url = EXTERNAL_URLS.wcaLive('test-comp-2025');
 			expect(url).toBe(
-				'https://live.worldcubeassociation.org/link/competitions/test-comp-2025'
+				'https://www.worldcubeassociation.org/competitions/test-comp-2025/live'
 			);
 		});
 
-		it('should generate correct WCA Live (new) URL', () => {
-			const url = EXTERNAL_URLS.wcaLiveNew('test-comp-2025');
+		it('should generate the old WCA Live URL', () => {
+			const url = EXTERNAL_URLS.wcaLiveOld('test-comp-2025');
 			expect(url).toBe(
-				'https://www.worldcubeassociation.org/competitions/test-comp-2025/live'
+				'https://live.worldcubeassociation.org/link/competitions/test-comp-2025'
 			);
 		});
 

@@ -8,17 +8,17 @@
  */
 export const EXTERNAL_URLS = {
 	/**
-	 * WCA Live competition URL
+	 * WCA Live on the main WCA website: the main link for every competition
 	 */
 	wcaLive: (competitionId: string) =>
-		`https://live.worldcubeassociation.org/link/competitions/${competitionId}`,
+		`https://www.worldcubeassociation.org/competitions/${competitionId}/live`,
 
 	/**
-	 * WCA Live competition URL on the main WCA website. Replaces wcaLive for
-	 * comps that have been migrated; both currently coexist during rollout.
+	 * The old WCA Live site, still linked as "(old)" while competitions that
+	 * have not moved yet are only there
 	 */
-	wcaLiveNew: (competitionId: string) =>
-		`https://www.worldcubeassociation.org/competitions/${competitionId}/live`,
+	wcaLiveOld: (competitionId: string) =>
+		`https://live.worldcubeassociation.org/link/competitions/${competitionId}`,
 
 	/**
 	 * Competition Groups URL
