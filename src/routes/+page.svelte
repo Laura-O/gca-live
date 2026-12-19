@@ -46,12 +46,12 @@
 		</div>
 	</nav>
 
-	<!-- Competition Grid -->
-	<div
-		class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 place-items-center mb-12"
-	>
+	<!-- Competition cards: 1 to 4 per row. A wrapping flex row rather than a
+	     grid, so a row that is not full (one card, say) is centred; cards in a
+	     row stretch to the same height. -->
+	<div class="flex flex-wrap justify-center gap-6 mb-12">
 		{#if data.competitions.length === 0}
-			<div class="col-span-full">
+			<div class="w-full">
 				<div class="modern-card w-full max-w-2xl mx-auto p-8 text-center">
 					<div class="mb-6">
 						<RubiksCube size={80} />
@@ -68,8 +68,12 @@
 				</div>
 			</div>
 		{:else}
-			{#each data.competitions as competition}
-				<CompetitionCard competition={competition} showQRButton={false} />
+			{#each data.competitions as competition (competition.id)}
+				<div
+					class="flex w-full max-w-card md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] xl:w-[calc((100%-4.5rem)/4)]"
+				>
+					<CompetitionCard competition={competition} showQRButton={false} />
+				</div>
 			{/each}
 		{/if}
 	</div>
