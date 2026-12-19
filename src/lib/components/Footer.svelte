@@ -18,7 +18,7 @@
 
 <footer class="border-t border-base-300">
 	<div
-		class="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-6 sm:px-6"
+		class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-6 sm:px-6"
 	>
 		<!-- Logo, then the data date beside it, set off by a thin rule -->
 		<aside class="flex items-center gap-3">

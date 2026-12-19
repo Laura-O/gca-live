@@ -62,58 +62,65 @@
 	}
 </script>
 
-<!-- One competition: date tile, name and place, then its links. The tile
-     turns gold while the competition is on. -->
-<article class="grid grid-cols-[4.5rem_1fr] gap-x-4 gap-y-4 py-5">
-	<div
-		class="tabular flex h-[4.5rem] flex-col items-center justify-center rounded-lg leading-none {isToday
-			? 'bg-accent text-accent-content'
-			: 'bg-base-200'}"
-	>
-		<span class="sr-only">{tile.label}</span>
-		<span aria-hidden="true" class="text-sm font-medium">
-			{isToday ? i18n.t('content.today') : tile.weekday}
-		</span>
-		<span
-			aria-hidden="true"
-			class="font-display mt-1 font-bold {tile.days.length > 3
-				? 'text-lg'
-				: 'text-[1.625rem]'}"
+<!-- One competition as a card: date tile, name and place, then its links at
+     the bottom, so they line up across a row. The tile turns gold while the
+     competition is on. -->
+<article
+	class="flex h-full flex-col gap-5 rounded-2xl border border-base-300 bg-base-100 p-5"
+>
+	<div class="flex items-center gap-4">
+		<div
+			class="tabular flex size-16 shrink-0 flex-col items-center justify-center rounded-xl leading-none {isToday
+				? 'bg-accent text-accent-content'
+				: 'bg-base-200'}"
 		>
-			{tile.days}
-		</span>
-		<span aria-hidden="true" class="mt-1 text-sm">{tile.month}</span>
-	</div>
+			<span class="sr-only">{tile.label}</span>
+			<span aria-hidden="true" class="text-xs font-medium">
+				{isToday ? i18n.t('content.today') : tile.weekday}
+			</span>
+			<span
+				aria-hidden="true"
+				class="font-display mt-0.5 font-bold {tile.days.length > 3
+					? 'text-base'
+					: 'text-2xl'}"
+			>
+				{tile.days}
+			</span>
+			<span aria-hidden="true" class="mt-0.5 text-xs">{tile.month}</span>
+		</div>
 
-	<div class="min-w-0 self-center">
-		<svelte:element
-			this={headingLevel}
-			class="font-display font-semibold leading-tight text-balance {headingLevel ===
-			'h1'
-				? 'text-3xl'
-				: 'text-xl'}"
-		>
-			{#if headingLevel === 'h2'}
-				<a
-					href={`/competitions/${competition.id}`}
-					class="hover:underline underline-offset-4 decoration-2"
-				>
+		<div class="min-w-0">
+			<svelte:element
+				this={headingLevel}
+				class="font-display font-semibold leading-tight text-balance {headingLevel ===
+				'h1'
+					? 'text-3xl'
+					: 'text-lg'}"
+			>
+				{#if headingLevel === 'h2'}
+					<a
+						href={`/competitions/${competition.id}`}
+						class="hover:underline underline-offset-4 decoration-2"
+					>
+						{competition.name}
+					</a>
+				{:else}
 					{competition.name}
-				</a>
-			{:else}
-				{competition.name}
+				{/if}
+			</svelte:element>
+			{#if competition.city}
+				<p class="text-muted mt-0.5">{competition.city}</p>
 			{/if}
-		</svelte:element>
-		{#if competition.city}
-			<p class="text-muted mt-1">{competition.city}</p>
-		{/if}
+		</div>
 	</div>
 
 	<!-- One button for what most people want; the rest are plain links -->
-	<ul
-		class="col-span-2 flex flex-wrap items-center gap-x-5 gap-y-1 sm:col-span-1 sm:col-start-2"
-	>
-		<li class="basis-full sm:mr-1 sm:basis-auto">
+	<ul class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-1">
+		<li
+			class="basis-full {headingLevel === 'h1'
+				? 'sm:mr-1 sm:basis-auto'
+				: 'mb-1'}"
+		>
 			<a
 				href={EXTERNAL_URLS.wcaLive(competition.id)}
 				target="_blank"

@@ -32,11 +32,3 @@ export function dateTile(
 				}).formatRange(start, end)
 	};
 }
-
-/** "Dezember 2026": the heading a competition is listed under. */
-export const monthHeading = (from: string, locale: string | undefined) =>
-	utc(from).toLocaleDateString(locale, {
-		month: 'long',
-		year: 'numeric',
-		timeZone: 'UTC'
-	});

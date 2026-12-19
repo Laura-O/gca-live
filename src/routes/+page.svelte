@@ -1,34 +1,20 @@
 <script lang="ts">
 	import { get } from '$lib/translations';
 	import { EXTERNAL_URLS } from '$lib/config';
-	import { monthHeading } from '$lib/dates';
 	import CompetitionCard from '$lib/components/CompetitionCard.svelte';
 	import SEO from '$lib/components/SEO.svelte';
-	import type { Competition } from '$lib/types/competition';
 
 	let { data } = $props();
 
 	const dayOptions = [7, 30, 90] as const;
 
 	const i18n = get();
-
-	// The list runs by date, so it is grouped under month headings.
-	const months = $derived.by(() => {
-		const groups = new Map<string, Competition[]>();
-		for (const competition of data.competitions) {
-			const heading = monthHeading(competition.date.from, i18n.locale);
-			groups.set(heading, [...(groups.get(heading) ?? []), competition]);
-		}
-		return [...groups];
-	});
 </script>
 
 <SEO url="/" />
 
-<div class="mx-auto max-w-3xl px-4 sm:px-6 pt-8 pb-16">
-	<div
-		class="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 border-b-2 border-base-content pb-4"
-	>
+<div class="mx-auto max-w-6xl px-4 sm:px-6 pt-8 pb-16">
+	<div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
 		<h1 class="font-display text-3xl font-bold leading-none sm:text-4xl">
 			{i18n.t('content.title')}
 		</h1>
@@ -71,15 +57,11 @@
 			</a>
 		</div>
 	{:else}
-		{#each months as [heading, competitions] (heading)}
-			<section class="mt-8">
-				<h2 class="text-muted text-sm font-semibold">{heading}</h2>
-				<div class="divide-y divide-base-300">
-					{#each competitions as competition (competition.id)}
-						<CompetitionCard competition={competition} showQRButton={false} />
-					{/each}
-				</div>
-			</section>
-		{/each}
+		<!-- Cards in date order; each date tile names its month -->
+		<div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+			{#each data.competitions as competition (competition.id)}
+				<CompetitionCard competition={competition} showQRButton={false} />
+			{/each}
+		</div>
 	{/if}
 </div>

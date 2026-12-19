@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { berlinToday, dateTile, monthHeading } from './dates';
+import { berlinToday, dateTile } from './dates';
 
 describe('dateTile', () => {
 	it('shows one day', () => {
@@ -36,11 +36,5 @@ describe('berlinToday', () => {
 	it('uses German time, not UTC', () => {
 		// 23:30 UTC on 31 Dec is already 1 Jan in Berlin
 		expect(berlinToday(new Date('2026-12-31T23:30:00Z'))).toBe('2027-01-01');
-	});
-});
-
-describe('monthHeading', () => {
-	it('names the month and year', () => {
-		expect(monthHeading('2026-12-19', 'de')).toBe('Dezember 2026');
 	});
 });
