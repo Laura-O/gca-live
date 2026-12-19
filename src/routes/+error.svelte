@@ -7,7 +7,10 @@
 	const i18n = get();
 </script>
 
-<SEO title={`Error ${page.status}`} description="An error occurred" />
+<SEO
+	title={i18n.t('content.error-title', { status: page.status })}
+	description={i18n.t('content.error-description')}
+/>
 
 <div class="hero min-h-screen">
 	<div class="hero-content text-center">

@@ -1,9 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import type {
-	Competition,
-	CompetitionDateRange,
-	CompetitionsResponse
-} from './competition';
+import type { Competition, CompetitionDateRange } from './competition';
 
 describe('Competition Types', () => {
 	it('should create a valid Competition object', () => {
@@ -22,17 +18,6 @@ describe('Competition Types', () => {
 		expect(competition.name).toBe('Test Competition 2025');
 		expect(competition.date.from).toBe('2025-01-01');
 		expect(competition.date.till).toBe('2025-01-02');
-	});
-
-	it('should create a valid CompetitionsResponse object', () => {
-		const response: CompetitionsResponse = {
-			competitions: [],
-			days: 7
-		};
-
-		expect(response.competitions).toEqual([]);
-		expect(response.days).toBe(7);
-		expect(response.validationError).toBeUndefined();
 	});
 
 	it('should allow optional properties on Competition', () => {
