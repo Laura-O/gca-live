@@ -43,7 +43,7 @@
 	/>
 	<!-- Awake sloth (shown in dark mode → click to switch to light) -->
 	<svg
-		class="swap-on h-10 w-10"
+		class="swap-on size-9"
 		xmlns="http://www.w3.org/2000/svg"
 		viewBox="0 0 36 36"
 	>
@@ -97,7 +97,7 @@
 	</svg>
 	<!-- Sleeping sloth (shown in light mode → click to switch to dark) -->
 	<svg
-		class="swap-off h-10 w-10"
+		class="swap-off size-9"
 		xmlns="http://www.w3.org/2000/svg"
 		viewBox="0 0 36 36"
 	>
