@@ -19,10 +19,10 @@
 	type="article"
 />
 
-<div class="container mx-auto max-w-card px-6 py-8">
+<div class="mx-auto max-w-3xl px-4 sm:px-6 pt-6 pb-16">
 	<a
 		href="/"
-		class="btn btn-ghost -ml-4 mb-6 text-base-content/70 hover:text-base-content"
+		class="btn btn-ghost btn-sm -ml-3 mb-2 text-sm font-medium text-muted"
 	>
 		<svg
 			xmlns="http://www.w3.org/2000/svg"

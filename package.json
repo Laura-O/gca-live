@@ -58,6 +58,8 @@
 	},
 	"type": "module",
 	"dependencies": {
+		"@fontsource/barlow": "^5.3.1",
+		"@fontsource/barlow-semi-condensed": "^5.3.1",
 		"@neondatabase/serverless": "^1.2.2",
 		"drizzle-orm": "^0.45.4",
 		"focus-trap": "^8.2.6",

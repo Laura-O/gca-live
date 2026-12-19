@@ -1,12 +1,11 @@
 {
 	"comp": "Competitions",
-	"grouping": "Grouping",
+	"grouping": "Groups",
 	"schedule": "Schedule",
-	"info": "Information",
-	"nocomps-title": "No Competitions",
-	"nocomps-content": "Unfortunately, there are no competitions in Germany over the next {{days}} days.",
+	"info": "Info",
+	"nocomps-title": "No competitions in the next {{days}} days",
+	"nocomps-content": "Choose a longer period, or see every planned competition on the WCA website.",
 	"wca-page": "WCA Website",
-	"show-qr-code": "Show QR code",
 	"close": "Close",
 	"days-label": "Show competitions for the next:",
 	"days-7": "7 days",
@@ -17,7 +16,6 @@
 	"back-home": "Go back home",
 	"skip-to-content": "Skip to main content",
 	"qr-downloaded": "QR code downloaded successfully!",
-	"subtitle": "Live Rubik’s Cube competitions in Germany",
 	"wca-live-new": "WCA Live (new)",
 	"theme-to-dark": "Switch to dark theme",
 	"theme-to-light": "Switch to light theme",
@@ -33,5 +31,8 @@
 	"qr-generating": "Creating QR code…",
 	"download": "Download",
 	"error-title": "Error {{status}}",
-	"error-description": "Something went wrong."
+	"error-description": "Something went wrong.",
+	"title": "Competitions in Germany",
+	"today": "today",
+	"qr-short": "QR code"
 }

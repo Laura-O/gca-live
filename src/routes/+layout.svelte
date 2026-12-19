@@ -1,7 +1,5 @@
 <script lang="ts">
 	import { use } from '$lib/translations';
-	import { page } from '$app/state';
-	import { fade } from 'svelte/transition';
 	import Footer from '$lib/components/Footer.svelte';
 	import LanguageSelect from '$lib/components/LanguageSelect.svelte';
 	import ThemeToggle from '$lib/components/ThemeToggle.svelte';
@@ -15,49 +13,38 @@
 	const i18n = use(() => data);
 </script>
 
-<!-- Subtle background -->
-<div class="fixed inset-0 bg-base-100 pointer-events-none -z-10"></div>
-
 <a
 	href="#main-content"
-	class="sr-only focus:not-sr-only focus:absolute focus:z-skip-link focus:p-4 focus:bg-primary focus:text-white focus:rounded-lg focus:top-4 focus:left-4 focus:shadow-soft"
+	class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-base-content focus:px-4 focus:py-2 focus:text-base-100"
 >
-	{i18n.t('content.skip-to-content') || 'Skip to main content'}
+	{i18n.t('content.skip-to-content')}
 </a>
 
-<nav
-	class="sticky top-0 z-40 bg-base-100/95 backdrop-blur-md border-b border-primary-200/50 dark:border-primary-800/50 shadow-sm"
->
-	<div class="navbar">
-		<div class="flex-1">
-			<a
-				href="/"
-				class="flex items-center p-2 rounded-lg hover:bg-base-200 transition-colors"
-			>
-				<span class="text-2xl tracking-tight select-none">
-					<span class="font-extrabold text-base-content">GCA</span>
-					<span
-						class="inline-block w-1.5 h-1.5 rounded-full bg-red-600 mx-1 mb-0.5 align-middle"
-					></span>
-					<span class="font-bold text-base-content/60 text-xl">Live</span>
-				</span>
-			</a>
-		</div>
-		<div class="flex-none mr-2">
+<header class="sticky top-0 z-40 border-b border-base-300 bg-base-100">
+	<div
+		class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6"
+	>
+		<a
+			href="/"
+			class="wordmark flex items-center p-2 -ml-2 rounded-lg hover:bg-base-200 transition-colors"
+		>
+			<span class="text-2xl tracking-tight select-none">
+				<span class="font-extrabold text-base-content">GCA</span>
+				<span
+					class="inline-block w-1.5 h-1.5 rounded-full bg-red-600 mx-1 mb-0.5 align-middle"
+				></span>
+				<span class="font-bold text-base-content/60 text-xl">Live</span>
+			</span>
+		</a>
+		<div class="flex items-center gap-2">
 			<ThemeToggle theme={data.theme} />
-		</div>
-		<div class="flex-none">
 			<LanguageSelect />
 		</div>
 	</div>
-</nav>
+</header>
 
-<main id="main-content" class="pb-20">
-	{#key page.url.pathname}
-		<div in:fade={{ duration: 150, delay: 150 }} out:fade={{ duration: 150 }}>
-			{@render children()}
-		</div>
-	{/key}
+<main id="main-content" class="flex-1">
+	{@render children()}
 </main>
 
 <Footer dataDate={data.dataDate} />

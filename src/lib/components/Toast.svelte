@@ -14,7 +14,7 @@
 	};
 </script>
 
-<div class="toast toast-top toast-end z-toast">
+<div class="toast toast-top toast-end z-60">
 	{#each $toasts as toast (toast.id)}
 		<div
 			class="alert {alertClasses[toast.type]} shadow-lg"

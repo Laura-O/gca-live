@@ -1,150 +1,133 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+/* Self-hosted (no request to Google): Barlow for text, its semi-condensed
+   cut for competition names and dates. */
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/500.css';
+@import '@fontsource/barlow/600.css';
+@import '@fontsource/barlow-semi-condensed/600.css';
+@import '@fontsource/barlow-semi-condensed/700.css';
 
 @import 'tailwindcss';
-@config "../tailwind.config.js";
 
 @plugin "daisyui";
 
-/* Light theme - sky blue primary, red secondary */
+/* Colours come from the GCA cube: black, red and gold. Red is for the one
+   action that matters (WCA Live); gold only marks what is happening today. */
 @plugin "daisyui/theme" {
 	name: 'gca-light';
 	default: true;
 	color-scheme: light;
-	--color-base-100: oklch(100% 0 0);
-	--color-base-200: oklch(96.9% 0 0);
-	--color-base-300: oklch(91.4% 0 0);
-	--color-base-content: oklch(17.2% 0 0);
-	/* Dark enough for white button text to pass WCAG AA (4.5:1) */
-	--color-primary: oklch(52% 0.14 237);
-	--color-primary-content: oklch(100% 0 0);
-	--color-secondary: oklch(62.8% 0.225 25);
-	--color-secondary-content: oklch(100% 0 0);
-	--color-accent: oklch(47.2% 0.135 236);
-	--color-accent-content: oklch(100% 0 0);
-	--color-neutral: oklch(23.5% 0 0);
-	--color-neutral-content: oklch(98.5% 0 0);
-	--color-info: oklch(65.7% 0.167 230);
-	--color-info-content: oklch(100% 0 0);
-	--color-success: oklch(69.6% 0.169 162);
-	--color-success-content: oklch(100% 0 0);
-	--color-warning: oklch(76.7% 0.172 70);
-	--color-warning-content: oklch(17.2% 0 0);
-	--color-error: oklch(62.8% 0.225 25);
-	--color-error-content: oklch(100% 0 0);
+	--color-base-100: #ffffff;
+	--color-base-200: #f3f4f6;
+	--color-base-300: #e3e5e9;
+	--color-base-content: #1a1a1a;
+	--color-primary: #dd0000;
+	--color-primary-content: #ffffff;
+	--color-secondary: #1a1a1a;
+	--color-secondary-content: #ffffff;
+	--color-accent: #ffce00;
+	--color-accent-content: #1a1a1a;
+	--color-neutral: #1a1a1a;
+	--color-neutral-content: #ffffff;
+	--color-info: #1f5fbf;
+	--color-info-content: #ffffff;
+	--color-success: #1d7a46;
+	--color-success-content: #ffffff;
+	--color-warning: #ffce00;
+	--color-warning-content: #1a1a1a;
+	--color-error: #dd0000;
+	--color-error-content: #ffffff;
+	--radius-selector: 0.375rem;
+	--radius-field: 0.375rem;
+	--radius-box: 0.625rem;
+	--depth: 0;
+	--noise: 0;
 }
 
-/* Dark theme - lighter blue primary, coral secondary */
 @plugin "daisyui/theme" {
 	name: 'gca-dark';
 	prefersdark: true;
 	color-scheme: dark;
-	--color-base-100: oklch(10.4% 0 0);
-	--color-base-200: oklch(17.2% 0 0);
-	--color-base-300: oklch(23.5% 0 0);
-	--color-base-content: oklch(98.5% 0 0);
-	--color-primary: oklch(74.6% 0.164 231);
-	--color-primary-content: oklch(25% 0.05 230);
-	--color-secondary: oklch(70.4% 0.191 23);
-	--color-secondary-content: oklch(30% 0.05 25);
-	--color-accent: oklch(65.7% 0.167 230);
-	--color-accent-content: oklch(20% 0.03 230);
-	--color-neutral: oklch(17.2% 0 0);
-	--color-neutral-content: oklch(98.5% 0 0);
-	--color-info: oklch(74.6% 0.164 231);
-	--color-info-content: oklch(20% 0.03 230);
-	--color-success: oklch(76.8% 0.169 163);
-	--color-success-content: oklch(20% 0.03 160);
-	--color-warning: oklch(82% 0.167 84);
-	--color-warning-content: oklch(20% 0.03 80);
-	--color-error: oklch(79.2% 0.111 19);
-	--color-error-content: oklch(25% 0.05 20);
+	--color-base-100: #161616;
+	--color-base-200: #202020;
+	--color-base-300: #333333;
+	--color-base-content: #f0f0f0;
+	--color-primary: #dd0000;
+	--color-primary-content: #ffffff;
+	--color-secondary: #f0f0f0;
+	--color-secondary-content: #161616;
+	--color-accent: #ffce00;
+	--color-accent-content: #1a1a1a;
+	--color-neutral: #f0f0f0;
+	--color-neutral-content: #161616;
+	--color-info: #7fb0ff;
+	--color-info-content: #161616;
+	--color-success: #5cc98a;
+	--color-success-content: #161616;
+	--color-warning: #ffce00;
+	--color-warning-content: #1a1a1a;
+	--color-error: #ff6b6b;
+	--color-error-content: #161616;
+	--radius-selector: 0.375rem;
+	--radius-field: 0.375rem;
+	--radius-box: 0.625rem;
+	--depth: 0;
+	--noise: 0;
+}
+
+@theme {
+	--font-sans: 'Barlow', system-ui, sans-serif;
+	--font-display: 'Barlow Semi Condensed', 'Barlow', system-ui, sans-serif;
+	/* Secondary text: 6:1 on white, 7:1 on the dark background */
+	--color-muted: light-dark(#5c6168, #a6a6a6);
 }
 
 @layer base {
-	/* Modern typography */
 	html {
-		font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
-		font-variation-settings: normal;
+		font-family: var(--font-sans);
+		color-scheme: light dark;
+	}
+
+	[data-theme='gca-light'] {
+		color-scheme: light;
+	}
+
+	[data-theme='gca-dark'] {
+		color-scheme: dark;
 	}
 
 	body {
 		@apply antialiased;
-		text-rendering: optimizeLegibility;
-		-webkit-font-smoothing: antialiased;
-		-moz-osx-font-smoothing: grayscale;
-	}
-}
-
-@layer components {
-	/* Glassmorphism utility classes */
-	.glass {
-		@apply backdrop-blur-md bg-white/90 dark:bg-neutral-900/90;
-		-webkit-backdrop-filter: blur(12px);
+		font-size: 1.0625rem;
+		line-height: 1.5;
 	}
 
-	.glass-card {
-		@apply backdrop-blur-sm bg-white/95 dark:bg-neutral-900/95 border border-neutral-200 dark:border-neutral-700;
-		-webkit-backdrop-filter: blur(8px);
+	/* Dates line up in columns */
+	.tabular {
+		font-variant-numeric: tabular-nums;
 	}
 
-	/* Gradient text */
-	.gradient-text {
-		@apply bg-gradient-to-r from-primary-600 to-primary-700 bg-clip-text text-transparent;
+	:focus-visible {
+		outline: 2px solid var(--color-base-content);
+		outline-offset: 2px;
 	}
 
-	/* Modern card */
-	.modern-card {
-		@apply relative bg-base-100 rounded-xl shadow-card transition-all duration-200;
-		@apply hover:shadow-card-hover;
-		@apply border border-neutral-200/50;
+	/* The header wordmark keeps its original lettering (the system font)
+	   rather than Barlow. */
+	.wordmark {
+		font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 	}
 
 	/* The footer logo is black artwork: invert it on the dark theme */
 	[data-theme='gca-dark'] footer .logo {
 		filter: invert(1);
 	}
-
-	/* Glassmorphism for dark mode */
-	[data-theme='gca-dark'] .modern-card {
-		background: rgba(30, 30, 30, 0.7);
-		backdrop-filter: blur(12px);
-		-webkit-backdrop-filter: blur(12px);
-		border: 1px solid rgba(255, 255, 255, 0.1);
-		box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-	}
-
-	[data-theme='gca-dark'] .modern-card:hover {
-		background: rgba(40, 40, 40, 0.8);
-		border: 1px solid rgba(255, 255, 255, 0.15);
-		box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-	}
-
-	.modern-card::before {
-		pointer-events: none;
-		z-index: 0;
-	}
-
-	.modern-card > * {
-		position: relative;
-		z-index: 1;
-	}
 }
 
-@layer utilities {
-	/* Text shadows for depth */
-	.text-shadow {
-		text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-	}
-}
-
-/* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,
 	*::after {
 		animation-duration: 0.01ms !important;
-		animation-iteration-count: 1 !important;
 		transition-duration: 0.01ms !important;
-		scroll-behavior: auto !important;
 	}
 }

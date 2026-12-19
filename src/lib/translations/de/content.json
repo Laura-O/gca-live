@@ -1,12 +1,11 @@
 {
 	"comp": "Wettbewerbe",
-	"grouping": "Gruppierung",
+	"grouping": "Gruppen",
 	"schedule": "Zeitplan",
-	"info": "Informationen",
-	"nocomps-title": "Keine Wettbewerbe",
-	"nocomps-content": "Leider gibt es in den nächsten {{days}} Tagen keine Wettbewerbe in Deutschland.",
+	"info": "Infos",
+	"nocomps-title": "In den nächsten {{days}} Tagen ist kein Wettbewerb",
+	"nocomps-content": "Wähle einen längeren Zeitraum oder sieh dir alle geplanten Wettbewerbe auf der WCA-Seite an.",
 	"wca-page": "WCA-Seite",
-	"show-qr-code": "QR-Code anzeigen",
 	"close": "Schließen",
 	"days-label": "Wettbewerbe für die nächsten:",
 	"days-7": "7 Tage",
@@ -17,7 +16,6 @@
 	"back-home": "Zurück zur Startseite",
 	"skip-to-content": "Zum Hauptinhalt springen",
 	"qr-downloaded": "QR-Code erfolgreich heruntergeladen!",
-	"subtitle": "Live-Rubik’s-Cube-Wettbewerbe in Deutschland",
 	"wca-live-new": "WCA Live (neu)",
 	"theme-to-dark": "Dunkles Design aktivieren",
 	"theme-to-light": "Helles Design aktivieren",
@@ -33,5 +31,8 @@
 	"qr-generating": "QR-Code wird erstellt …",
 	"download": "Herunterladen",
 	"error-title": "Fehler {{status}}",
-	"error-description": "Etwas ist schiefgelaufen."
+	"error-description": "Etwas ist schiefgelaufen.",
+	"title": "Wettbewerbe in Deutschland",
+	"today": "heute",
+	"qr-short": "QR-Code"
 }

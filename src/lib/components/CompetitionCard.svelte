@@ -3,8 +3,8 @@
 	import { get } from '$lib/translations';
 	import type { Competition } from '$lib/types/competition';
 	import { EXTERNAL_URLS } from '$lib/config';
+	import { berlinToday, dateTile } from '$lib/dates';
 	import QRCode from '$lib/components/QRCode.svelte';
-	import LinkButton from '$lib/components/LinkButton.svelte';
 
 	interface Props {
 		competition: Competition;
@@ -16,6 +16,24 @@
 	let { competition, showQRButton, headingLevel = 'h2' }: Props = $props();
 
 	const i18n = get();
+
+	const tile = $derived(
+		dateTile(competition.date.from, competition.date.till, i18n.locale)
+	);
+	const today = berlinToday();
+	const isToday = $derived(
+		competition.date.from <= today && today <= competition.date.till
+	);
+
+	const links = $derived([
+		[
+			EXTERNAL_URLS.competitionGroups(competition.id),
+			i18n.t('content.grouping')
+		],
+		[EXTERNAL_URLS.wcaSchedule(competition.id), i18n.t('content.schedule')],
+		[EXTERNAL_URLS.wcaInfo(competition.id), i18n.t('content.info')],
+		[EXTERNAL_URLS.wcaLiveNew(competition.id), i18n.t('content.wca-live-new')]
+	]);
 
 	let isModalOpen = $state(false);
 
@@ -44,82 +62,91 @@
 	}
 </script>
 
-<!-- A column, so the links sit at the bottom: next to a card with a longer
-     title, the buttons still line up. -->
-<div class="modern-card flex flex-col w-full max-w-card overflow-hidden group">
-	<div class="card-body flex-1 items-center text-center p-6">
-		<svelte:element
-			this={headingLevel}
-			class="card-title text-xl font-semibold mb-4"
+<!-- One competition as a card: date tile, name and place, then its links at
+     the bottom, so they line up across a row. The tile turns gold while the
+     competition is on. -->
+<article
+	class="flex h-full flex-col gap-5 rounded-2xl border border-base-300 bg-base-100 p-5"
+>
+	<div class="flex items-center gap-4">
+		<div
+			class="tabular flex size-16 shrink-0 flex-col items-center justify-center rounded-xl leading-none {isToday
+				? 'bg-accent text-accent-content'
+				: 'bg-base-200'}"
 		>
-			{#if headingLevel === 'h2'}
-				<a
-					href={`/competitions/${competition.id}`}
-					class="hover:gradient-text transition-all duration-300"
-				>
+			<span class="sr-only">{tile.label}</span>
+			<span aria-hidden="true" class="text-xs font-medium">
+				{isToday ? i18n.t('content.today') : tile.weekday}
+			</span>
+			<span
+				aria-hidden="true"
+				class="font-display mt-0.5 font-bold {tile.days.length > 3
+					? 'text-base'
+					: 'text-2xl'}"
+			>
+				{tile.days}
+			</span>
+			<span aria-hidden="true" class="mt-0.5 text-xs">{tile.month}</span>
+		</div>
+
+		<div class="min-w-0">
+			<svelte:element
+				this={headingLevel}
+				class="font-display font-semibold leading-tight text-balance {headingLevel ===
+				'h1'
+					? 'text-3xl'
+					: 'text-lg'}"
+			>
+				{#if headingLevel === 'h2'}
+					<a
+						href={`/competitions/${competition.id}`}
+						class="hover:underline underline-offset-4 decoration-2"
+					>
+						{competition.name}
+					</a>
+				{:else}
 					{competition.name}
-				</a>
-			{:else}
-				{competition.name}
+				{/if}
+			</svelte:element>
+			{#if competition.city}
+				<p class="text-muted mt-0.5">{competition.city}</p>
 			{/if}
-		</svelte:element>
-		<ul class="mt-auto mb-4 pt-4 space-y-3 flex flex-col items-center w-full">
-			<li class="w-full max-w-xs">
-				<LinkButton
-					href={EXTERNAL_URLS.wcaLive(competition.id)}
-					external
-					className="w-full"
+		</div>
+	</div>
+
+	<!-- One button for what most people want; the rest are plain links -->
+	<ul class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-1">
+		<li
+			class="basis-full {headingLevel === 'h1'
+				? 'sm:mr-1 sm:basis-auto'
+				: 'mb-1'}"
+		>
+			<a
+				href={EXTERNAL_URLS.wcaLive(competition.id)}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="btn btn-primary h-10 min-h-10 px-5 text-[0.9375rem]"
+			>
+				WCA Live
+			</a>
+		</li>
+		{#each links as [href, label] (href)}
+			<li>
+				<a
+					href={href}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="inline-flex min-h-10 items-center gap-1.5 text-[0.9375rem] font-medium underline decoration-base-300 decoration-1 underline-offset-4 hover:decoration-current"
 				>
-					WCA Live
-				</LinkButton>
+					{label}
+				</a>
 			</li>
-			<li class="w-full max-w-xs">
-				<LinkButton
-					href={EXTERNAL_URLS.wcaLiveNew(competition.id)}
-					external
-					variant="outline"
-					className="w-full"
-				>
-					{i18n.t('content.wca-live-new')}
-				</LinkButton>
-			</li>
-			<li class="w-full max-w-xs">
-				<LinkButton
-					href={EXTERNAL_URLS.competitionGroups(competition.id)}
-					external
-					variant="outline"
-					className="w-full"
-				>
-					{i18n.t('content.grouping')}
-				</LinkButton>
-			</li>
-			<li class="w-full max-w-xs">
-				<LinkButton
-					href={EXTERNAL_URLS.wcaSchedule(competition.id)}
-					external
-					variant="outline"
-					className="w-full"
-				>
-					{i18n.t('content.schedule')}
-				</LinkButton>
-			</li>
-			<li class="w-full max-w-xs">
-				<LinkButton
-					href={EXTERNAL_URLS.wcaInfo(competition.id)}
-					external
-					variant="outline"
-					className="w-full"
-				>
-					{i18n.t('content.info')}
-				</LinkButton>
-			</li>
-		</ul>
+		{/each}
 		{#if showQRButton}
-			<div class="flex justify-end w-full mt-4">
+			<li>
 				<button
 					type="button"
-					class="btn btn-primary btn-square btn-lg shadow-soft hover:shadow-card-hover"
-					aria-label={i18n.t('content.show-qr-code')}
+					class="inline-flex min-h-10 items-center gap-1.5 text-[0.9375rem] font-medium underline decoration-base-300 decoration-1 underline-offset-4 hover:decoration-current cursor-pointer"
 					onclick={(event) => {
 						event.stopPropagation();
 						openModal();
@@ -129,9 +156,9 @@
 						xmlns="http://www.w3.org/2000/svg"
 						fill="none"
 						viewBox="0 0 24 24"
-						stroke-width="1.5"
+						stroke-width="1.75"
 						stroke="currentColor"
-						class="size-6"
+						class="size-4"
 						aria-hidden="true"
 					>
 						<path
@@ -145,21 +172,19 @@
 							d="M6.75 6.75h.75v.75h-.75v-.75ZM6.75 16.5h.75v.75h-.75v-.75ZM16.5 6.75h.75v.75h-.75v-.75ZM13.5 13.5h.75v.75h-.75v-.75ZM13.5 19.5h.75v.75h-.75v-.75ZM19.5 13.5h.75v.75h-.75v-.75ZM19.5 19.5h.75v.75h-.75v-.75ZM16.5 16.5h.75v.75h-.75v-.75Z"
 						></path>
 					</svg>
+					{i18n.t('content.qr-short')}
 				</button>
-			</div>
+			</li>
 		{/if}
-	</div>
-</div>
+	</ul>
+</article>
 {#if isModalOpen}
 	<div class="fixed inset-0 z-50 flex items-center justify-center">
 		<!-- Backdrop: a mouse shortcut; the keyboard closes with Escape -->
 		<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+		<div class="absolute inset-0 bg-black/60" onclick={closeModal}></div>
 		<div
-			class="absolute inset-0 bg-black/50 backdrop-blur-sm"
-			onclick={closeModal}
-		></div>
-		<div
-			class="relative z-10 bg-base-100 rounded-xl p-6 shadow-xl max-w-sm mx-4"
+			class="relative z-10 bg-base-100 rounded-box p-6 max-w-sm mx-4"
 			role="dialog"
 			aria-modal="true"
 			aria-label={i18n.t('content.qr-code', { name: competition.name })}
@@ -171,7 +196,11 @@
 				name={competition.name}
 			/>
 			<div class="mt-4 flex justify-center">
-				<button type="button" class="btn btn-primary" onclick={closeModal}>
+				<button
+					type="button"
+					class="btn border-base-300 bg-base-100"
+					onclick={closeModal}
+				>
 					{i18n.t('content.close')}
 				</button>
 			</div>
