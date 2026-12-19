@@ -26,13 +26,13 @@
 	);
 
 	const links = $derived([
-		[EXTERNAL_URLS.wcaLiveNew(competition.id), i18n.t('content.wca-live-new')],
 		[
 			EXTERNAL_URLS.competitionGroups(competition.id),
 			i18n.t('content.grouping')
 		],
 		[EXTERNAL_URLS.wcaSchedule(competition.id), i18n.t('content.schedule')],
-		[EXTERNAL_URLS.wcaInfo(competition.id), i18n.t('content.info')]
+		[EXTERNAL_URLS.wcaInfo(competition.id), i18n.t('content.info')],
+		[EXTERNAL_URLS.wcaLiveNew(competition.id), i18n.t('content.wca-live-new')]
 	]);
 
 	let isModalOpen = $state(false);
@@ -109,16 +109,16 @@
 		{/if}
 	</div>
 
-	<!-- Phones: WCA Live across the full width, the rest two by two -->
+	<!-- One button for what most people want; the rest are plain links -->
 	<ul
-		class="col-span-2 grid grid-cols-2 gap-2 sm:col-span-1 sm:col-start-2 sm:flex sm:flex-wrap"
+		class="col-span-2 flex flex-wrap items-center gap-x-5 gap-y-1 sm:col-span-1 sm:col-start-2"
 	>
-		<li class="col-span-2">
+		<li class="basis-full sm:mr-1 sm:basis-auto">
 			<a
 				href={EXTERNAL_URLS.wcaLive(competition.id)}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="btn btn-primary w-full sm:btn-sm sm:w-auto px-5 text-[0.9375rem] sm:text-sm"
+				class="btn btn-primary h-10 min-h-10 px-5 text-[0.9375rem]"
 			>
 				WCA Live
 			</a>
@@ -129,7 +129,7 @@
 					href={href}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="btn w-full sm:btn-sm sm:w-auto border-base-300 bg-base-100 font-medium text-[0.9375rem] sm:text-sm"
+					class="inline-flex min-h-10 items-center gap-1.5 text-[0.9375rem] font-medium underline decoration-base-300 decoration-1 underline-offset-4 hover:decoration-current"
 				>
 					{label}
 				</a>
@@ -139,7 +139,7 @@
 			<li>
 				<button
 					type="button"
-					class="btn w-full sm:btn-sm sm:w-auto border-base-300 bg-base-100 font-medium gap-2 text-[0.9375rem] sm:text-sm"
+					class="inline-flex min-h-10 items-center gap-1.5 text-[0.9375rem] font-medium underline decoration-base-300 decoration-1 underline-offset-4 hover:decoration-current cursor-pointer"
 					onclick={(event) => {
 						event.stopPropagation();
 						openModal();
