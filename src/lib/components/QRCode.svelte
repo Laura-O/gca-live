@@ -69,7 +69,7 @@
 		</p>
 		<button
 			type="button"
-			class="btn btn-primary gap-2"
+			class="btn btn-neutral gap-2"
 			onclick={downloadQRCode}
 		>
 			<svg

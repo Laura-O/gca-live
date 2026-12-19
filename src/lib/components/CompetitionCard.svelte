@@ -189,7 +189,11 @@
 				name={competition.name}
 			/>
 			<div class="mt-4 flex justify-center">
-				<button type="button" class="btn btn-primary" onclick={closeModal}>
+				<button
+					type="button"
+					class="btn border-base-300 bg-base-100"
+					onclick={closeModal}
+				>
 					{i18n.t('content.close')}
 				</button>
 			</div>
