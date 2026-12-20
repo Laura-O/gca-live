@@ -122,7 +122,7 @@
 				: 'mb-1'}"
 		>
 			<a
-				href={EXTERNAL_URLS.wcaLive(competition.id)}
+				href={`/live/${competition.id}`}
 				target="_blank"
 				rel="noopener noreferrer"
 				class="btn btn-primary h-10 min-h-10 px-5 text-[0.9375rem]"
@@ -192,7 +192,7 @@
 			use:focusTrap
 		>
 			<QRCode
-				url={EXTERNAL_URLS.gcaLive(competition.id)}
+				url={EXTERNAL_URLS.liveShortLink(competition.id)}
 				name={competition.name}
 			/>
 			<div class="mt-4 flex justify-center">

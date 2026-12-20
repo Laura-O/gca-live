@@ -34,5 +34,10 @@
 	"error-description": "Etwas ist schiefgelaufen.",
 	"title": "Wettbewerbe in Deutschland",
 	"today": "heute",
-	"qr-short": "QR-Code"
+	"qr-short": "QR-Code",
+	"live-title": "Heute live",
+	"live-several": "Heute laufen {{count}} Wettbewerbe. Wähle einen aus.",
+	"live-none": "Heute läuft kein Wettbewerb",
+	"live-next": "Der nächste:",
+	"solved": "6 × R U R' U' – wieder gelöst!"
 }

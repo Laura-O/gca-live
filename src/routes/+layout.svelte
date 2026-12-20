@@ -4,6 +4,7 @@
 	import LanguageSelect from '$lib/components/LanguageSelect.svelte';
 	import ThemeToggle from '$lib/components/ThemeToggle.svelte';
 	import Toast from '$lib/components/Toast.svelte';
+	import WordmarkDot from '$lib/components/WordmarkDot.svelte';
 
 	import '../app.css';
 
@@ -30,9 +31,7 @@
 		>
 			<span class="text-2xl tracking-tight select-none">
 				<span class="font-extrabold text-base-content">GCA</span>
-				<span
-					class="inline-block w-1.5 h-1.5 rounded-full bg-red-600 mx-1 mb-0.5 align-middle"
-				></span>
+				<WordmarkDot />
 				<span class="font-bold text-base-content/60 text-xl">Live</span>
 			</span>
 		</a>

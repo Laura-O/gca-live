@@ -45,10 +45,11 @@ export const EXTERNAL_URLS = {
 		'https://www.worldcubeassociation.org/competitions?region=Germany&search=&state=present&year=all+years&from_date=&to_date=&delegate=&display=list',
 
 	/**
-	 * GCA Competition URL (for QR codes)
+	 * Our short link to a competition's live results (src/routes/live/[id]):
+	 * for posters and QR codes, it always leads to the right WCA Live site
 	 */
-	gcaLive: (competitionId: string) =>
-		`https://live.germancubeassociation.de/competitions/${competitionId}`,
+	liveShortLink: (competitionId: string) =>
+		`https://live.germancubeassociation.de/live/${competitionId}`,
 
 	/**
 	 * Social media URLs
