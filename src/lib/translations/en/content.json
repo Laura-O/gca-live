@@ -39,5 +39,9 @@
 	"live-several": "{{count}} competitions are on today. Pick one.",
 	"live-none": "No competition today",
 	"live-next": "Next up:",
-	"solved": "6 × R U R' U' – solved again!"
+	"solved": "6 × R U R' U' – solved again!",
+	"map": "Map",
+	"map-title": "Competitions on the map",
+	"map-period": "The next {{days}} days. Yellow: today.",
+	"map-label": "Map of Germany showing where the competitions are"
 }

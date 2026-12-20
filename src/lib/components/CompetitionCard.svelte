@@ -3,7 +3,7 @@
 	import { get } from '$lib/translations';
 	import type { Competition } from '$lib/types/competition';
 	import { EXTERNAL_URLS } from '$lib/config';
-	import { berlinToday, dateTile } from '$lib/dates';
+	import { berlinToday, countdown, dateTile } from '$lib/dates';
 	import QRCode from '$lib/components/QRCode.svelte';
 
 	interface Props {
@@ -23,6 +23,10 @@
 	const today = berlinToday();
 	const isToday = $derived(
 		competition.date.from <= today && today <= competition.date.till
+	);
+	/** "in 6 Tagen", quietly after the city; nothing once it has started */
+	const startsIn = $derived(
+		countdown(competition.date.from, today, i18n.locale)
 	);
 
 	const links = $derived([
@@ -108,8 +112,12 @@
 					{competition.name}
 				{/if}
 			</svelte:element>
-			{#if competition.city}
-				<p class="text-muted mt-0.5">{competition.city}</p>
+			{#if competition.city || startsIn}
+				<p class="text-muted mt-0.5">
+					{competition.city}{#if startsIn}<span class="text-sm">
+							{competition.city ? ', ' : ''}{startsIn}
+						</span>{/if}
+				</p>
 			{/if}
 		</div>
 	</div>

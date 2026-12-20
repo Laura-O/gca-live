@@ -32,3 +32,20 @@ export function dateTile(
 				}).formatRange(start, end)
 	};
 }
+
+/**
+ * How long until a competition starts: "morgen", "in 6 Tagen", "in 3 Wochen".
+ * Null once it has started.
+ */
+export function countdown(
+	from: string,
+	today: string,
+	locale: string | undefined
+): string | null {
+	const days = Math.round((utc(from).getTime() - utc(today).getTime()) / 864e5);
+	if (days <= 0) return null;
+	const format = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
+	return days < 14
+		? format.format(days, 'day')
+		: format.format(Math.round(days / 7), 'week');
+}
