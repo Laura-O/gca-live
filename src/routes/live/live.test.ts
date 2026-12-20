@@ -78,7 +78,8 @@ describe('/live/<id>', () => {
 	it('still works for a competition not imported yet', async () => {
 		vi.mocked(competitions.findCompetitionId).mockResolvedValue(null);
 		expect(await get('Brandnew2027')).toMatchObject({
-			location: `${RESULTS}Brandnew2027`
+			location:
+				'https://www.worldcubeassociation.org/competitions/Brandnew2027/live'
 		});
 	});
 
@@ -87,8 +88,16 @@ describe('/live/<id>', () => {
 			new Error('down')
 		);
 		expect(await get('Brandnew2027')).toMatchObject({
-			location: `${RESULTS}Brandnew2027`
+			location:
+				'https://www.worldcubeassociation.org/competitions/Brandnew2027/live'
 		});
+	});
+
+	it('does not ask the WCA about competitions we do not know', async () => {
+		const live = await import('$lib/server/live');
+		vi.mocked(competitions.findCompetitionId).mockResolvedValue(null);
+		await get('MadeUp123');
+		expect(live.liveUrl).not.toHaveBeenCalled();
 	});
 
 	it('refuses something that is not a competition id', async () => {

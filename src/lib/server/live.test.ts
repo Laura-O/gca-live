@@ -44,4 +44,14 @@ describe('liveUrl', () => {
 			'live.worldcubeassociation.org'
 		);
 	});
+
+	it('keeps at most 500 competitions, dropping the oldest', async () => {
+		const check = respond(403);
+		for (let i = 0; i <= 500; i++) await liveUrl(`Comp${i}`, check);
+		expect(check).toHaveBeenCalledTimes(501);
+		await liveUrl('Comp500', check); // newest: still cached
+		expect(check).toHaveBeenCalledTimes(501);
+		await liveUrl('Comp0', check); // oldest: asked again
+		expect(check).toHaveBeenCalledTimes(502);
+	});
 });

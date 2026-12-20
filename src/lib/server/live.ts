@@ -9,6 +9,8 @@ import { EXTERNAL_URLS } from '$lib/config';
  */
 const CHECK_TIMEOUT_MS = 2000;
 const CACHE_MS = 10 * 60 * 1000;
+/** Germany has a few hundred competitions a year; this is plenty. */
+const CACHE_SIZE = 500;
 
 /** The only sites our redirects may send people to. */
 export const LIVE_ORIGINS = [
@@ -30,6 +32,7 @@ export async function liveUrl(
 	const key = competitionId.toLowerCase();
 	const cached = cache.get(key);
 	if (cached && cached.expires > Date.now()) return cached.url;
+	if (cached) cache.delete(key);
 
 	try {
 		const response = await fetchFn(
@@ -43,6 +46,10 @@ export async function liveUrl(
 			response.status === 403
 				? EXTERNAL_URLS.wcaLiveOld(competitionId)
 				: EXTERNAL_URLS.wcaLive(competitionId);
+		if (cache.size >= CACHE_SIZE) {
+			// Maps keep insertion order: drop the oldest entry
+			cache.delete(cache.keys().next().value!);
+		}
 		cache.set(key, { url, expires: Date.now() + CACHE_MS });
 		return url;
 	} catch {
