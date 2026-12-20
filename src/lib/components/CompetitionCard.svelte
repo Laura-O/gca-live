@@ -79,13 +79,17 @@
 				: 'bg-base-200'}"
 		>
 			<span class="sr-only">{tile.label}</span>
-			<span aria-hidden="true" class="text-xs font-medium">
-				{isToday ? i18n.t('content.today') : tile.weekday}
-			</span>
+			<!-- No weekday: most competitions run over a weekend, so one day name
+			     would only tell half of it -->
+			{#if isToday}
+				<span aria-hidden="true" class="mb-0.5 text-xs font-medium">
+					{i18n.t('content.today')}
+				</span>
+			{/if}
 			<span
 				aria-hidden="true"
-				class="font-display mt-0.5 font-bold {tile.days.length > 3
-					? 'text-base'
+				class="font-display font-bold {tile.days.length > 3
+					? 'text-lg'
 					: 'text-2xl'}"
 			>
 				{tile.days}

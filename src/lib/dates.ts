@@ -4,7 +4,7 @@ export const berlinToday = (now = new Date()) =>
 
 const utc = (isoDate: string) => new Date(`${isoDate}T00:00:00Z`);
 
-/** Parts of a competition's dates for the date tile: "Sa", "19.–20.", "Dez". */
+/** Parts of a competition's dates for the date tile: "19–20", "Dez". */
 export function dateTile(
 	from: string,
 	till: string,
@@ -18,7 +18,6 @@ export function dateTile(
 	const sameMonth = start.getUTCMonth() === end.getUTCMonth();
 	const day = (date: Date) => String(date.getUTCDate());
 	return {
-		weekday: fmt({ weekday: 'short' }, start).replace('.', ''),
 		days: sameDay ? day(start) : `${day(start)}–${day(end)}`,
 		month: sameMonth
 			? fmt({ month: 'short' }, start).replace('.', '')

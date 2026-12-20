@@ -2,9 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { berlinToday, countdown, dateTile } from './dates';
 
 describe('dateTile', () => {
+	it('leaves out the weekday: most competitions run over two days', () => {
+		expect(dateTile('2026-12-19', '2026-12-20', 'de')).not.toHaveProperty(
+			'weekday'
+		);
+	});
+
 	it('shows one day', () => {
 		expect(dateTile('2027-01-03', '2027-01-03', 'de')).toMatchObject({
-			weekday: 'So',
 			days: '3',
 			month: 'Jan'
 		});
@@ -12,7 +17,6 @@ describe('dateTile', () => {
 
 	it('shows a range within a month', () => {
 		expect(dateTile('2026-12-19', '2026-12-20', 'de')).toMatchObject({
-			weekday: 'Sa',
 			days: '19–20',
 			month: 'Dez'
 		});
