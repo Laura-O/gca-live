@@ -31,8 +31,7 @@
 			i18n.t('content.grouping')
 		],
 		[EXTERNAL_URLS.wcaSchedule(competition.id), i18n.t('content.schedule')],
-		[EXTERNAL_URLS.wcaInfo(competition.id), i18n.t('content.info')],
-		[EXTERNAL_URLS.wcaLiveNew(competition.id), i18n.t('content.wca-live-new')]
+		[EXTERNAL_URLS.wcaInfo(competition.id), i18n.t('content.info')]
 	]);
 
 	let isModalOpen = $state(false);
@@ -116,20 +115,24 @@
 
 	<!-- One button for what most people want; the rest are plain links -->
 	<ul class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-1">
-		<li
-			class="basis-full {headingLevel === 'h1'
-				? 'sm:mr-1 sm:basis-auto'
-				: 'mb-1'}"
-		>
-			<a
-				href={EXTERNAL_URLS.wcaLive(competition.id)}
-				target="_blank"
-				rel="noopener noreferrer"
-				class="btn btn-primary h-10 min-h-10 px-5 text-[0.9375rem]"
+		<!-- The WCA Live the competition uses: there are two during the WCA's
+		     move to its own website, and none for other scoring programs -->
+		{#if competition.liveUrl}
+			<li
+				class="basis-full {headingLevel === 'h1'
+					? 'sm:mr-1 sm:basis-auto'
+					: 'mb-1'}"
 			>
-				WCA Live
-			</a>
-		</li>
+				<a
+					href={competition.liveUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="btn btn-primary h-10 min-h-10 px-5 text-[0.9375rem]"
+				>
+					WCA Live
+				</a>
+			</li>
+		{/if}
 		{#each links as [href, label] (href)}
 			<li>
 				<a

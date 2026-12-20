@@ -3,8 +3,16 @@
 	import { EXTERNAL_URLS } from '$lib/config';
 	import CompetitionCard from '$lib/components/CompetitionCard.svelte';
 	import SEO from '$lib/components/SEO.svelte';
+	import { berlinToday } from '$lib/dates';
 
 	let { data } = $props();
+
+	// What is on today comes first, where most visitors look for it.
+	const today = berlinToday();
+	const live = $derived(data.competitions.filter((c) => c.date.from <= today));
+	const upcoming = $derived(
+		data.competitions.filter((c) => c.date.from > today)
+	);
 
 	const dayOptions = [7, 30, 90] as const;
 
@@ -57,11 +65,44 @@
 			</a>
 		</div>
 	{:else}
-		<!-- Cards in date order; each date tile names its month -->
-		<div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-			{#each data.competitions as competition (competition.id)}
-				<CompetitionCard competition={competition} showQRButton={false} />
-			{/each}
-		</div>
+		{#if live.length > 0}
+			<section aria-labelledby="live-now" class="mt-8">
+				<h2
+					id="live-now"
+					class="font-display flex items-center gap-2 text-xl font-semibold"
+				>
+					<span class="size-2.5 rounded-full bg-accent" aria-hidden="true"
+					></span>
+					{i18n.t('content.live-now')}
+				</h2>
+				<div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+					{#each live as competition (competition.id)}
+						<CompetitionCard competition={competition} showQRButton={false} />
+					{/each}
+				</div>
+			</section>
+		{/if}
+		{#if upcoming.length > 0}
+			<section
+				aria-labelledby={live.length > 0 ? 'upcoming' : undefined}
+				class={live.length > 0 ? 'mt-12' : 'mt-8'}
+			>
+				{#if live.length > 0}
+					<h2 id="upcoming" class="font-display text-xl font-semibold">
+						{i18n.t('content.upcoming')}
+					</h2>
+				{/if}
+				<!-- Cards in date order; each date tile names its month -->
+				<div
+					class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 {live.length > 0
+						? 'mt-4'
+						: ''}"
+				>
+					{#each upcoming as competition (competition.id)}
+						<CompetitionCard competition={competition} showQRButton={false} />
+					{/each}
+				</div>
+			</section>
+		{/if}
 	{/if}
 </div>

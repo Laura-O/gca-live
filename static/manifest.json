@@ -8,7 +8,10 @@
 	"orientation": "portrait-primary",
 	"background_color": "#ffffff",
 	"theme_color": "#0072ae",
-	"categories": ["sports", "entertainment"],
+	"categories": [
+		"sports",
+		"entertainment"
+	],
 	"lang": "de-DE",
 	"dir": "ltr",
 	"icons": [
@@ -63,6 +66,18 @@
 	],
 	"screenshots": [],
 	"shortcuts": [
+		{
+			"name": "Live now",
+			"short_name": "Live",
+			"description": "Live results of today's competitions",
+			"url": "/live?utm_source=homescreen",
+			"icons": [
+				{
+					"src": "/icon-192x192.png",
+					"sizes": "192x192"
+				}
+			]
+		},
 		{
 			"name": "View Competitions",
 			"short_name": "Competitions",

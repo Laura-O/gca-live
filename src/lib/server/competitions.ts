@@ -1,5 +1,5 @@
 import type { Competition } from '$lib/types/competition';
-import { API_CONFIG } from '$lib/config';
+import { API_CONFIG, liveResultsUrl } from '$lib/config';
 import { getDb } from '$lib/server/db';
 import { wcaCompetitions, wcaImportLog } from '$lib/server/db/schema';
 import { and, desc, eq, gte, lte } from 'drizzle-orm';
@@ -18,7 +18,10 @@ export function toCompetition(
 		venue: row.venue ?? undefined,
 		venueAddress: row.venueAddress ?? undefined,
 		latitude: degrees(row.latitudeMicrodegrees),
-		longitude: degrees(row.longitudeMicrodegrees)
+		longitude: degrees(row.longitudeMicrodegrees),
+		liveUrl:
+			liveResultsUrl(row.id, row.scoretakingSoftware, row.startDate ?? '') ??
+			undefined
 	};
 }
 

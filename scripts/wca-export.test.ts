@@ -64,7 +64,8 @@ describe('parseCompetitions', () => {
 				startDate: '2026-12-05',
 				endDate: '2027-01-02',
 				latitudeMicrodegrees: 49492614,
-				longitudeMicrodegrees: 11242729
+				longitudeMicrodegrees: 11242729,
+				scoretakingSoftware: null
 			}
 		]);
 	});

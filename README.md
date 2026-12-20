@@ -9,7 +9,9 @@ GitHub Actions (daily 06:17 UTC) → WCA results export → Neon Postgres → Sv
 ```
 
 - `scripts/import-wca-export.ts` downloads the [WCA results export](https://www.worldcubeassociation.org/export/results) and replaces the `wca_competitions` table with all competitions in Germany that are not cancelled (past ones too, so their pages keep working). The workflow `.github/workflows/import-wca-export.yml` runs it daily; _Run workflow_ with _force_ re-imports.
+- The export does not say which WCA Live a competition uses (the old one at live.worldcubeassociation.org or the one built into the WCA website), so the import also reads `scoretaking_software` from the [WCA API](https://www.worldcubeassociation.org/api/v0/competitions) for competitions since 2026. Each card then shows one WCA Live button: see `liveResultsUrl` in `src/lib/config.ts`.
 - The app reads that table on every request (no cache) and shows the export date in the footer.
+- Competitions on today come first ("Live now"). `/live` opens WCA Live directly when one competition is on today, and otherwise lists today's: meant for QR codes at the venue and the home-screen shortcut.
 - German and English, light and dark theme; both choices are saved in cookies.
 
 ## Development

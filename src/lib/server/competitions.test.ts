@@ -31,7 +31,8 @@ describe('toCompetition', () => {
 		startDate: '2026-12-12',
 		endDate: '2026-12-13',
 		latitudeMicrodegrees: 49492614,
-		longitudeMicrodegrees: 0
+		longitudeMicrodegrees: 0,
+		scoretakingSoftware: 'internal'
 	};
 
 	it('maps a database row', () => {
@@ -43,8 +44,15 @@ describe('toCompetition', () => {
 			venue: 'Hall',
 			venueAddress: undefined,
 			latitude: 49.492614,
-			longitude: 0
+			longitude: 0,
+			liveUrl: 'https://www.worldcubeassociation.org/competitions/X2026/live'
 		});
+	});
+
+	it('has no live link when results are kept in another program', () => {
+		expect(
+			toCompetition({ ...row, scoretakingSoftware: 'external' }).liveUrl
+		).toBeUndefined();
 	});
 
 	it('leaves missing coordinates undefined', () => {

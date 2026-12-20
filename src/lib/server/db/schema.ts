@@ -18,7 +18,9 @@ export const wcaCompetitions = pgTable('wca_competitions', {
 	startDate: date('start_date'),
 	endDate: date('end_date'),
 	latitudeMicrodegrees: integer('latitude_microdegrees'),
-	longitudeMicrodegrees: integer('longitude_microdegrees')
+	longitudeMicrodegrees: integer('longitude_microdegrees'),
+	/** wca_live, internal or external (WCA API); null when it is not known */
+	scoretakingSoftware: varchar('scoretaking_software', { length: 20 })
 });
 
 export type WcaCompetition = typeof wcaCompetitions.$inferSelect;

@@ -10,6 +10,8 @@ export interface CompetitionRow {
 	endDate: string;
 	latitudeMicrodegrees: number | null;
 	longitudeMicrodegrees: number | null;
+	/** Not in the export: the import fills it in from the WCA API. */
+	scoretakingSoftware: string | null;
 }
 
 /**
@@ -68,6 +70,7 @@ export function parseCompetitions(
 			startDate: date(cols[c.year], cols[c.month], cols[c.day]),
 			endDate: date(cols[c.end_year], cols[c.end_month], cols[c.end_day]),
 			latitudeMicrodegrees: int(cols[c.latitude_microdegrees]),
-			longitudeMicrodegrees: int(cols[c.longitude_microdegrees])
+			longitudeMicrodegrees: int(cols[c.longitude_microdegrees]),
+			scoretakingSoftware: null
 		}));
 }

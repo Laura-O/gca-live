@@ -6,8 +6,26 @@ import {
 	LOCALE_CONFIG,
 	SEO_CONFIG,
 	resolveTheme,
-	resolveLocale
+	resolveLocale,
+	liveResultsUrl
 } from './config';
+
+describe('liveResultsUrl', () => {
+	const old = 'https://live.worldcubeassociation.org/link/competitions/X';
+	const current = 'https://www.worldcubeassociation.org/competitions/X/live';
+
+	it('follows the scoretaking software', () => {
+		expect(liveResultsUrl('X', 'wca_live', '2027-01-01')).toBe(old);
+		expect(liveResultsUrl('X', 'internal', '2026-02-01')).toBe(current);
+		expect(liveResultsUrl('X', 'external', '2027-01-01')).toBeNull();
+	});
+
+	it('guesses by date when the software is not known', () => {
+		expect(liveResultsUrl('X', null, '2025-12-31')).toBe(old);
+		expect(liveResultsUrl('X', null, '2026-01-01')).toBe(current);
+		expect(liveResultsUrl('X', 'something-new', '2027-01-01')).toBe(current);
+	});
+});
 
 describe('Configuration', () => {
 	describe('EXTERNAL_URLS', () => {

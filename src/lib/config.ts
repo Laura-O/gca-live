@@ -14,8 +14,8 @@ export const EXTERNAL_URLS = {
 		`https://live.worldcubeassociation.org/link/competitions/${competitionId}`,
 
 	/**
-	 * WCA Live competition URL on the main WCA website. Replaces wcaLive for
-	 * comps that have been migrated; both currently coexist during rollout.
+	 * WCA Live built into the main WCA website, which replaces wcaLive.
+	 * Which one a competition uses: liveResultsUrl below.
 	 */
 	wcaLiveNew: (competitionId: string) =>
 		`https://www.worldcubeassociation.org/competitions/${competitionId}/live`,
@@ -70,6 +70,17 @@ export const API_CONFIG = {
 	 * The country whose competitions are imported and shown (WCA country id)
 	 */
 	country: 'Germany',
+
+	/**
+	 * The same country as an ISO code, for the WCA API
+	 */
+	countryIso2: 'DE',
+
+	/**
+	 * The import asks the WCA API which WCA Live a competition uses for
+	 * competitions from this date on; all earlier ones used the old one
+	 */
+	scoretakingSince: '2026-01-01',
 
 	/**
 	 * Default number of days to show competitions for
@@ -130,6 +141,32 @@ export const LOCALE_CONFIG = {
 	 */
 	availableLocales: ['de', 'en'] as const
 } as const;
+
+/**
+ * The live results of a competition, by the scoretaking software the WCA
+ * lists for it: the old WCA Live ("wca_live"), WCA Live on the WCA website
+ * ("internal"), or another program ("external": no link). When it is not
+ * known, competitions before scoretakingSince used the old WCA Live, and
+ * later ones are taken to use the new one, as all new German ones do.
+ */
+export function liveResultsUrl(
+	competitionId: string,
+	scoretakingSoftware: string | null | undefined,
+	startDate: string
+): string | null {
+	switch (scoretakingSoftware) {
+		case 'wca_live':
+			return EXTERNAL_URLS.wcaLive(competitionId);
+		case 'internal':
+			return EXTERNAL_URLS.wcaLiveNew(competitionId);
+		case 'external':
+			return null;
+		default:
+			return startDate < API_CONFIG.scoretakingSince
+				? EXTERNAL_URLS.wcaLive(competitionId)
+				: EXTERNAL_URLS.wcaLiveNew(competitionId);
+	}
+}
 
 export type Theme = (typeof THEME_CONFIG.themes)[number];
 export type Locale = (typeof LOCALE_CONFIG.availableLocales)[number];

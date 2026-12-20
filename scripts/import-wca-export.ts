@@ -1,6 +1,7 @@
 /**
  * Daily import of the WCA results export: replaces wca_competitions with all
- * competitions in Germany that are not cancelled, past ones included. Run by
+ * competitions in Germany that are not cancelled, past ones included, and
+ * adds from the WCA API which WCA Live each one uses. Run by
  * .github/workflows/import-wca-export.yml; tables come from
  * src/lib/server/db/schema.ts (`npm run db:push`).
  */
@@ -10,6 +11,7 @@ import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { API_CONFIG } from '../src/lib/config';
+import { fetchScoretaking } from './wca-api';
 import { parseCompetitions } from './wca-export';
 
 const EXPORT_URL = 'https://www.worldcubeassociation.org/export/results/v2/tsv';
@@ -55,6 +57,15 @@ async function main() {
 		if (rows.length === 0)
 			throw new Error(`No competitions in ${API_CONFIG.country}`);
 
+		// Which WCA Live each competition uses is only in the WCA API.
+		const software = await fetchScoretaking(
+			API_CONFIG.countryIso2,
+			API_CONFIG.scoretakingSince
+		);
+		for (const row of rows)
+			row.scoretakingSoftware = software.get(row.id) ?? null;
+		log(`Scoretaking software known for ${software.size} competitions`);
+
 		// CompetitionRow's fields are in the column order of the INSERT below.
 		const columns = Object.keys(rows[0]).length;
 		const placeholders = rows
@@ -68,7 +79,8 @@ async function main() {
 			tx`DELETE FROM wca_competitions`,
 			tx.query(
 				`INSERT INTO wca_competitions (id, name, city, country_id, venue, venue_address,
-				 start_date, end_date, latitude_microdegrees, longitude_microdegrees)
+				 start_date, end_date, latitude_microdegrees, longitude_microdegrees,
+				 scoretaking_software)
 				 VALUES ${placeholders}`,
 				rows.flatMap(Object.values)
 			),

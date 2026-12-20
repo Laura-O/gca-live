@@ -16,7 +16,6 @@
 	"back-home": "Zurück zur Startseite",
 	"skip-to-content": "Zum Hauptinhalt springen",
 	"qr-downloaded": "QR-Code erfolgreich heruntergeladen!",
-	"wca-live-new": "WCA Live (neu)",
 	"theme-to-dark": "Dunkles Design aktivieren",
 	"theme-to-light": "Helles Design aktivieren",
 	"select-language": "Sprache wählen",
@@ -34,5 +33,9 @@
 	"error-description": "Etwas ist schiefgelaufen.",
 	"title": "Wettbewerbe in Deutschland",
 	"today": "heute",
-	"qr-short": "QR-Code"
+	"qr-short": "QR-Code",
+	"live-now": "Jetzt live",
+	"upcoming": "Demnächst",
+	"live-none-title": "Heute ist kein Wettbewerb",
+	"live-none-content": "Hier findest du die Wettbewerbe, die heute laufen, mit einem Tipp zu ihren Live-Ergebnissen."
 }

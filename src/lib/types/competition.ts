@@ -12,4 +12,6 @@ export interface Competition {
 	venueAddress?: string;
 	latitude?: number;
 	longitude?: number;
+	/** Live results (WCA Live), or undefined when they are elsewhere */
+	liveUrl?: string;
 }

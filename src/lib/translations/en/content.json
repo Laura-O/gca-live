@@ -16,7 +16,6 @@
 	"back-home": "Go back home",
 	"skip-to-content": "Skip to main content",
 	"qr-downloaded": "QR code downloaded successfully!",
-	"wca-live-new": "WCA Live (new)",
 	"theme-to-dark": "Switch to dark theme",
 	"theme-to-light": "Switch to light theme",
 	"select-language": "Select language",
@@ -34,5 +33,9 @@
 	"error-description": "Something went wrong.",
 	"title": "Competitions in Germany",
 	"today": "today",
-	"qr-short": "QR code"
+	"qr-short": "QR code",
+	"live-now": "Live now",
+	"upcoming": "Coming up",
+	"live-none-title": "No competition today",
+	"live-none-content": "Here you will find the competitions that are on today, with one tap to their live results."
 }
