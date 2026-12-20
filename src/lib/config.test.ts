@@ -46,10 +46,10 @@ describe('Configuration', () => {
 			);
 		});
 
-		it('should generate correct GCA Live URL', () => {
-			const url = EXTERNAL_URLS.gcaLive('test-comp-2025');
+		it('should generate the short link to the live results', () => {
+			const url = EXTERNAL_URLS.liveShortLink('test-comp-2025');
 			expect(url).toBe(
-				'https://live.germancubeassociation.de/competitions/test-comp-2025'
+				'https://live.germancubeassociation.de/live/test-comp-2025'
 			);
 		});
 

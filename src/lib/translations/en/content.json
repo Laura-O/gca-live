@@ -34,5 +34,10 @@
 	"error-description": "Something went wrong.",
 	"title": "Competitions in Germany",
 	"today": "today",
-	"qr-short": "QR code"
+	"qr-short": "QR code",
+	"live-title": "Live today",
+	"live-several": "{{count}} competitions are on today. Pick one.",
+	"live-none": "No competition today",
+	"live-next": "Next up:",
+	"solved": "6 × R U R' U' – solved again!"
 }
