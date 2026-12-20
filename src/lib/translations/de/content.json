@@ -39,5 +39,9 @@
 	"live-several": "Heute laufen {{count}} Wettbewerbe. Wähle einen aus.",
 	"live-none": "Heute läuft kein Wettbewerb",
 	"live-next": "Der nächste:",
-	"solved": "6 × R U R' U' – wieder gelöst!"
+	"solved": "6 × R U R' U' – wieder gelöst!",
+	"map": "Karte",
+	"map-title": "Wettbewerbe auf der Karte",
+	"map-period": "Die nächsten {{days}} Tage. Gelb: heute.",
+	"map-label": "Karte von Deutschland mit den Orten der Wettbewerbe"
 }

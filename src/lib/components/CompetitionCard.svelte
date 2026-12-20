@@ -3,7 +3,7 @@
 	import { get } from '$lib/translations';
 	import type { Competition } from '$lib/types/competition';
 	import { EXTERNAL_URLS } from '$lib/config';
-	import { berlinToday, dateTile } from '$lib/dates';
+	import { berlinToday, countdown, dateTile } from '$lib/dates';
 	import QRCode from '$lib/components/QRCode.svelte';
 
 	interface Props {
@@ -23,6 +23,10 @@
 	const today = berlinToday();
 	const isToday = $derived(
 		competition.date.from <= today && today <= competition.date.till
+	);
+	/** "in 6 Tagen", quietly after the city; nothing once it has started */
+	const startsIn = $derived(
+		countdown(competition.date.from, today, i18n.locale)
 	);
 
 	const links = $derived([
@@ -75,13 +79,17 @@
 				: 'bg-base-200'}"
 		>
 			<span class="sr-only">{tile.label}</span>
-			<span aria-hidden="true" class="text-xs font-medium">
-				{isToday ? i18n.t('content.today') : tile.weekday}
-			</span>
+			<!-- No weekday: most competitions run over a weekend, so one day name
+			     would only tell half of it -->
+			{#if isToday}
+				<span aria-hidden="true" class="mb-0.5 text-xs font-medium">
+					{i18n.t('content.today')}
+				</span>
+			{/if}
 			<span
 				aria-hidden="true"
-				class="font-display mt-0.5 font-bold {tile.days.length > 3
-					? 'text-base'
+				class="font-display font-bold {tile.days.length > 3
+					? 'text-lg'
 					: 'text-2xl'}"
 			>
 				{tile.days}
@@ -108,8 +116,12 @@
 					{competition.name}
 				{/if}
 			</svelte:element>
-			{#if competition.city}
-				<p class="text-muted mt-0.5">{competition.city}</p>
+			{#if competition.city || startsIn}
+				<p class="text-muted mt-0.5">
+					{competition.city}{#if startsIn}<span class="text-sm">
+							{competition.city ? ', ' : ''}{startsIn}
+						</span>{/if}
+				</p>
 			{/if}
 		</div>
 	</div>
