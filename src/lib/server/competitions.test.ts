@@ -1,7 +1,18 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$lib/server/db', () => ({ getDb: vi.fn() }));
-const { dateWindow, toCompetition } = await import('./competitions');
+const { getDb } = await import('$lib/server/db');
+const {
+	cacheExpiry,
+	clearCache,
+	dateWindow,
+	findCompetitionId,
+	getCompetitionById,
+	getCompetitions,
+	getDataDate,
+	getNextCompetition,
+	toCompetition
+} = await import('./competitions');
 
 describe('dateWindow', () => {
 	it('starts today in German time', () => {
@@ -55,5 +66,119 @@ describe('toCompetition', () => {
 		});
 		expect(c.latitude).toBeUndefined();
 		expect(c.longitude).toBeUndefined();
+	});
+});
+
+describe('cached queries', () => {
+	const competition = (id: string, startDate: string, endDate: string) => ({
+		id,
+		name: id,
+		city: null,
+		countryId: 'Germany',
+		venue: null,
+		venueAddress: null,
+		startDate,
+		endDate,
+		latitudeMicrodegrees: null,
+		longitudeMicrodegrees: null
+	});
+	const rows = [
+		competition('Past2026', '2026-12-01', '2026-12-02'),
+		competition('Running2026', '2026-12-20', '2026-12-21'),
+		competition('Soon2026', '2026-12-26', '2026-12-27'),
+		competition('Later2027', '2027-03-01', '2027-03-01')
+	];
+
+	/** A stand-in for drizzle: the competitions query ends in orderBy, the import log query in limit. */
+	let loads = 0;
+	let fail = false;
+	function fakeDb() {
+		const chain = (result: () => unknown[]) => {
+			const query: Record<string, unknown> = {};
+			for (const method of ['select', 'from', 'where', 'orderBy'])
+				query[method] = () => query;
+			query.limit = () => Promise.resolve([{ exportDate: '20261221' }]);
+			query.then = (
+				resolve: (v: unknown) => void,
+				reject: (e: unknown) => void
+			) => Promise.resolve().then(result).then(resolve, reject);
+			return query;
+		};
+		return {
+			select: () =>
+				chain(() => {
+					loads++;
+					if (fail) throw new Error('database down');
+					return rows;
+				})
+		};
+	}
+
+	beforeEach(() => {
+		vi.useFakeTimers();
+		vi.setSystemTime(new Date('2026-12-21T12:00:00Z'));
+		vi.mocked(getDb).mockImplementation(fakeDb as never);
+		loads = 0;
+		fail = false;
+		clearCache();
+	});
+	afterEach(() => vi.useRealTimers());
+
+	it('filters the cached rows', async () => {
+		expect((await getCompetitions(7)).map((c) => c.id)).toEqual([
+			'Running2026',
+			'Soon2026'
+		]);
+		expect((await getNextCompetition())?.id).toBe('Soon2026');
+		expect((await getCompetitionById('Later2027'))?.id).toBe('Later2027');
+		expect(await getCompetitionById('Nope2026')).toBeNull();
+		expect(await findCompetitionId('running2026')).toBe('Running2026');
+		expect(await getDataDate()).toBe('2026-12-21');
+	});
+
+	it('loads from the database once until the next import', async () => {
+		// 12:00 UTC on 21 Dec, and the data is from the 21 Dec export
+		await Promise.all([getCompetitions(7), getDataDate()]);
+		await getNextCompetition();
+		vi.setSystemTime(new Date('2026-12-22T06:59:00Z'));
+		await getCompetitions(7);
+		expect(loads).toBe(1);
+
+		vi.setSystemTime(new Date('2026-12-22T07:00:00Z'));
+		await getCompetitions(7);
+		expect(loads).toBe(2);
+	});
+
+	it('tries again after a failed load', async () => {
+		fail = true;
+		await expect(getCompetitions(7)).rejects.toThrow('database down');
+		fail = false;
+		expect(await getCompetitions(7)).toHaveLength(2);
+		expect(loads).toBe(2);
+	});
+});
+
+describe('cacheExpiry', () => {
+	const at = (iso: string) => new Date(iso).getTime();
+
+	it('keeps data loaded before the import until it is done', () => {
+		expect(cacheExpiry('20261220', at('2026-12-21T03:00:00Z'))).toBe(
+			at('2026-12-21T07:00:00Z')
+		);
+	});
+
+	it("keeps today's data until tomorrow's import", () => {
+		expect(cacheExpiry('20261221', at('2026-12-21T07:05:00Z'))).toBe(
+			at('2026-12-22T07:00:00Z')
+		);
+	});
+
+	it('looks again in an hour when the import is late', () => {
+		expect(cacheExpiry('20261220', at('2026-12-21T07:05:00Z'))).toBe(
+			at('2026-12-21T08:05:00Z')
+		);
+		expect(cacheExpiry(null, at('2026-12-21T07:05:00Z'))).toBe(
+			at('2026-12-21T08:05:00Z')
+		);
 	});
 });
