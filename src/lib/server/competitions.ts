@@ -70,7 +70,13 @@ export function cacheExpiry(exportDate: string | null, now: number): number {
 	return exportDate === today ? importDone + DAY_MS : now + RETRY_MS;
 }
 
-let cache: { expires: number; snapshot: Promise<Snapshot> } | null = null;
+/** How long a load may take before the next request starts another. */
+export const LOAD_TIMEOUT_MS = 10_000;
+/** How soon to try again when a reload failed and old data is served. */
+export const STALE_RETRY_MS = 5 * 60 * 1000;
+
+let current: { data: Snapshot; expires: number } | null = null;
+let loading: Promise<Snapshot> | null = null;
 
 async function loadSnapshot(): Promise<Snapshot> {
 	const db = getDb();
@@ -80,36 +86,62 @@ async function loadSnapshot(): Promise<Snapshot> {
 			.from(wcaCompetitions)
 			.where(eq(wcaCompetitions.countryId, API_CONFIG.country))
 			.orderBy(asc(wcaCompetitions.startDate)),
+		// Only the footer needs the date: without it, the pages still work.
 		db
 			.select({ exportDate: wcaImportLog.exportDate })
 			.from(wcaImportLog)
 			.orderBy(desc(wcaImportLog.importedAt))
 			.limit(1)
+			.catch(() => [])
 	]);
 	return { rows, exportDate: log?.exportDate ?? null };
 }
 
-function snapshot(now = Date.now()): Promise<Snapshot> {
-	if (!cache || now >= cache.expires) {
-		// Requests during the load share it; it expires once we know its date.
-		const entry = { expires: Infinity, snapshot: loadSnapshot() };
-		entry.snapshot.then(
-			({ exportDate }) => {
-				entry.expires = cacheExpiry(exportDate, now);
-			},
-			// A failed load is not kept: the next request tries again.
-			() => {
-				if (cache === entry) cache = null;
-			}
+/** Rejects when `promise` takes longer than `ms`, so a stalled query cannot hold up every request. */
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	const timeout = new Promise<never>((_, reject) => {
+		timer = setTimeout(
+			() => reject(new Error(`Loading competitions took over ${ms} ms`)),
+			ms
 		);
-		cache = entry;
+	});
+	return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
+/** One load at a time: requests during a load share it. */
+function reload(now: number): Promise<Snapshot> {
+	if (!loading) {
+		const load: Promise<Snapshot> = withTimeout(loadSnapshot(), LOAD_TIMEOUT_MS)
+			.then((data) => {
+				current = { data, expires: cacheExpiry(data.exportDate, now) };
+				return data;
+			})
+			.finally(() => {
+				if (loading === load) loading = null;
+			});
+		loading = load;
 	}
-	return cache.snapshot;
+	return loading;
+}
+
+function snapshot(now = Date.now()): Promise<Snapshot> {
+	if (current && now < current.expires) return Promise.resolve(current.data);
+	if (!current) return reload(now);
+
+	// The data is due for a reload; if that fails, the old data is better than
+	// an error page.
+	const stale = current;
+	return reload(now).catch(() => {
+		if (current === stale) stale.expires = now + STALE_RETRY_MS;
+		return stale.data;
+	});
 }
 
 /** Forgets the cached data; for tests. */
 export function clearCache() {
-	cache = null;
+	current = null;
+	loading = null;
 }
 
 /** Competitions running between today and `days` from now. */
