@@ -4,6 +4,8 @@ vi.mock('$lib/server/db', () => ({ getDb: vi.fn() }));
 const { getDb } = await import('$lib/server/db');
 const {
 	cacheExpiry,
+	LOAD_TIMEOUT_MS,
+	STALE_RETRY_MS,
 	clearCache,
 	dateWindow,
 	findCompetitionId,
@@ -92,12 +94,17 @@ describe('cached queries', () => {
 	/** A stand-in for drizzle: the competitions query ends in orderBy, the import log query in limit. */
 	let loads = 0;
 	let fail = false;
+	let failLog = false;
+	let stall = false;
 	function fakeDb() {
-		const chain = (result: () => unknown[]) => {
+		const chain = (result: () => unknown) => {
 			const query: Record<string, unknown> = {};
 			for (const method of ['select', 'from', 'where', 'orderBy'])
 				query[method] = () => query;
-			query.limit = () => Promise.resolve([{ exportDate: '20261221' }]);
+			query.limit = () =>
+				failLog
+					? Promise.reject(new Error('no import log'))
+					: Promise.resolve([{ exportDate: '20261221' }]);
 			query.then = (
 				resolve: (v: unknown) => void,
 				reject: (e: unknown) => void
@@ -108,6 +115,7 @@ describe('cached queries', () => {
 			select: () =>
 				chain(() => {
 					loads++;
+					if (stall) return new Promise<never>(() => {});
 					if (fail) throw new Error('database down');
 					return rows;
 				})
@@ -120,6 +128,8 @@ describe('cached queries', () => {
 		vi.mocked(getDb).mockImplementation(fakeDb as never);
 		loads = 0;
 		fail = false;
+		failLog = false;
+		stall = false;
 		clearCache();
 	});
 	afterEach(() => vi.useRealTimers());
@@ -155,6 +165,40 @@ describe('cached queries', () => {
 		fail = false;
 		expect(await getCompetitions(7)).toHaveLength(2);
 		expect(loads).toBe(2);
+	});
+
+	it('keeps the pages working when the export date fails', async () => {
+		failLog = true;
+		expect(await getCompetitions(7)).toHaveLength(2);
+		expect(await getDataDate()).toBeNull();
+	});
+
+	it('gives up on a stalled load', async () => {
+		stall = true;
+		const stalled = expect(getCompetitions(7)).rejects.toThrow('took over');
+		await vi.advanceTimersByTimeAsync(LOAD_TIMEOUT_MS);
+		await stalled;
+
+		stall = false;
+		expect(await getCompetitions(7)).toHaveLength(2);
+		expect(loads).toBe(2);
+	});
+
+	it('serves the old data when a reload fails', async () => {
+		await getCompetitions(7);
+		vi.setSystemTime(new Date('2026-12-22T07:00:00Z'));
+		fail = true;
+		expect(await getCompetitionById('Later2027')).not.toBeNull();
+		expect(loads).toBe(2);
+
+		// no new attempt for a while, then one
+		vi.setSystemTime(new Date('2026-12-22T07:04:59Z'));
+		await getCompetitions(7);
+		expect(loads).toBe(2);
+		vi.setSystemTime(Date.parse('2026-12-22T07:00:00Z') + STALE_RETRY_MS);
+		fail = false;
+		await getCompetitions(7);
+		expect(loads).toBe(3);
 	});
 });
 
